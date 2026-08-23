@@ -123,6 +123,18 @@ try {
                 `description` TEXT DEFAULT NULL,
                 `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS `webrtc_sessions` (
+                `id` INT AUTO_INCREMENT PRIMARY KEY,
+                `code_number` VARCHAR(50) NOT NULL,
+                `status` VARCHAR(20) DEFAULT 'ringing',
+                `offer_sdp` LONGTEXT DEFAULT NULL,
+                `answer_sdp` LONGTEXT DEFAULT NULL,
+                `caller_candidates` LONGTEXT DEFAULT NULL,
+                `callee_candidates` LONGTEXT DEFAULT NULL,
+                `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+                `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
         ");
     } else {
         $pdo->exec("
@@ -199,6 +211,18 @@ try {
                 target_role TEXT DEFAULT 'user',
                 description TEXT,
                 created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            );
+
+            CREATE TABLE IF NOT EXISTS webrtc_sessions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                code_number TEXT NOT NULL,
+                status TEXT DEFAULT 'ringing',
+                offer_sdp TEXT,
+                answer_sdp TEXT,
+                caller_candidates TEXT,
+                callee_candidates TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
             );
         ");
     }
