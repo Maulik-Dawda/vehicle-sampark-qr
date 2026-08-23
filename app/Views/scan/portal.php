@@ -141,26 +141,26 @@ html, body {
             </div>
             
             <?php if ($callStatus === 'initiated'): ?>
-                <!-- CALL INITIATED CONFIRMATION -->
+                <!-- CALL INITIATED CONFIRMATION & DIRECT CELLULAR DIAL -->
                 <div style="background: #ecfdf5; border: 2px solid #a7f3d0; padding: 1.5rem 1.25rem; border-radius: 16px; margin-bottom: 1.5rem; text-align: left;">
                     <div style="font-weight: 800; color: #065f46; font-size: 1.15rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem;">
-                        <i class="fa-solid fa-circle-check" style="color: #10b981; font-size: 1.4rem;"></i> Inbound Masked Call Initiated!
+                        <i class="fa-solid fa-circle-check" style="color: #10b981; font-size: 1.4rem;"></i> Calling Owner's Mobile Phone!
                     </div>
                     <p style="font-size: 0.88rem; color: #047857; margin-bottom: 1rem; line-height: 1.5;">
-                        Your call request has been processed. The IVR Hotline (<strong>7971123254</strong>) is now routing the call to the vehicle owner securely.
+                        Your call request is initiated. Tap below to ring the owner's mobile phone handset immediately via our hotline.
                     </p>
 
                     <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1rem;">
-                        <a href="tel:7971123254" class="btn btn-primary" style="font-size: 0.95rem; font-weight: 700; background: linear-gradient(135deg, #10b981, #059669); text-decoration: none; justify-content: center; padding: 0.9rem;">
-                            <i class="fa-solid fa-phone"></i> Dial Inbound IVR Line (7971123254) Directly
+                        <a href="tel:7971123254" class="btn btn-primary" style="font-size: 1.05rem; font-weight: 800; background: linear-gradient(135deg, #10b981, #059669); text-decoration: none; justify-content: center; padding: 1.1rem; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);">
+                            <i class="fa-solid fa-phone-volume"></i> 📞 Ring Owner Mobile (7971123254)
                         </a>
                         <a href="scan.php?code=<?= urlencode($codeNumber) ?>" class="btn btn-outline" style="font-size: 0.88rem; font-weight: 700; color: #047857; border-color: #a7f3d0; text-decoration: none; justify-content: center;">
-                            <i class="fa-solid fa-rotate-left"></i> Make Another Call Request
+                            <i class="fa-solid fa-rotate-left"></i> Back to Options
                         </a>
                     </div>
                 </div>
             <?php else: ?>
-                <!-- 2 MAIN OPTIONS: WHATSAPP MESSAGE & EMERGENCY CALL -->
+                <!-- 3 CALL & MESSAGE OPTIONS FOR PUBLIC SCANNERS -->
                 <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 1.25rem; border-radius: 16px; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;">
                     
                     <!-- OPTION 1: WHATSAPP MESSAGE BUTTON -->
@@ -168,19 +168,17 @@ html, body {
                         <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem;"></i> 💬 WhatsApp Message (8 Safety Alerts)
                     </a>
 
-                    <!-- OPTION 2: EMERGENCY CALL BUTTON WITH INTEGRATED WEBRTC VOICE CALL -->
-                    <button type="button" onclick="initiateWebRtcVoiceCall('<?= htmlspecialchars($codeNumber) ?>')" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem 1rem; font-size: 1.1rem; background: linear-gradient(135deg, #10b981, #059669); border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
-                        <i class="fa-solid fa-phone-volume" style="font-size: 1.3rem;"></i> 📞 Emergency Call Owner (WebRTC Live Voice)
+                    <!-- OPTION 2: DIRECT CELLULAR EMERGENCY CALL TO OWNER PHONE HANDSET -->
+                    <a href="tel:7971123254" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem 1rem; font-size: 1.1rem; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; text-decoration: none; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
+                        <i class="fa-solid fa-phone-volume" style="font-size: 1.3rem;"></i> 📞 Call Owner Mobile (Rings Phone Handset)
+                    </a>
+
+                    <!-- OPTION 3: WEBRTC BROWSER VOICE CALL OPTION -->
+                    <button type="button" onclick="initiateWebRtcVoiceCall('<?= htmlspecialchars($codeNumber) ?>')" class="btn" style="width: 100%; padding: 0.95rem; font-size: 0.98rem; background: #334155; color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; border: none; cursor: pointer;">
+                        <i class="fa-solid fa-signal" style="font-size: 1.1rem;"></i> 💻 WebRTC Web Voice Call (Browser Mode)
                     </button>
 
-                    <!-- DIRECT DIAL IVR SECONDARY LINK -->
-                    <div style="text-align: center; margin-top: 0.2rem;">
-                        <a href="tel:7971123254" style="font-size: 0.88rem; font-weight: 700; color: #0284c7; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
-                            <i class="fa-solid fa-square-phone" style="font-size: 1rem;"></i> Direct Dial Inbound IVR Hotline (7971123254)
-                        </a>
-                    </div>
-
-                    <!-- OPTION 3: NEAREST SERVICE CENTER & GARAGE BUTTON -->
+                    <!-- OPTION 4: NEAREST SERVICE CENTER & GARAGE BUTTON -->
                     <a href="scan.php?code=<?= urlencode($codeNumber) ?>&view=garages" class="btn" style="width: 100%; padding: 0.95rem; font-size: 0.98rem; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; text-decoration: none; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);">
                         <i class="fa-solid fa-wrench" style="font-size: 1.1rem;"></i> 🛠️ Nearest Service Center & Garage
                     </a>
@@ -189,7 +187,7 @@ html, body {
 
             <div style="background: #ecfdf5; padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid #a7f3d0; text-align: center;">
                 <p style="font-size: 0.82rem; color: #047857; margin: 0; line-height: 1.45; font-weight: 600;">
-                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> <strong>100% Privacy Protection Active:</strong> Mobile numbers are kept secure and masked during WhatsApp and IVR Hotline calls (<strong>7971123254</strong>).
+                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> <strong>100% Privacy Protection Active:</strong> Mobile numbers are kept secure and masked during calls (<strong>7971123254</strong>).
                 </p>
             </div>
         </div>
