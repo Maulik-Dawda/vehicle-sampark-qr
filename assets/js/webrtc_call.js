@@ -117,7 +117,7 @@ class VehicleSamparkWebRTC {
             const data = await response.json();
             if (data.success) {
                 titleEl.innerText = `${data.car_name} ${data.car_model} (${data.car_number})`;
-                statusEl.innerText = 'Live WebRTC Voice Call Connected';
+                statusEl.innerText = `🔔 Ringing Owner Mobile Phone... (${data.owner_phone})`;
                 this.startTimer();
                 this.startAudioVisualizer();
             } else {
