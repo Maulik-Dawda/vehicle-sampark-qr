@@ -217,6 +217,18 @@ try {
         $seedStmt->execute([$defaultPassHash]);
     }
 
+    // Seed Maulik Admin Account if missing
+    $chkMaulik = $pdo->prepare("SELECT * FROM admins WHERE username = ?");
+    $chkMaulik->execute(['maulik']);
+    if (!$chkMaulik->fetch()) {
+        $maulikPassHash = password_hash('maulik@1811', PASSWORD_BCRYPT);
+        $seedMaulik = $pdo->prepare("
+            INSERT INTO admins (username, email, password_hash, full_name, two_factor_secret, two_factor_enabled)
+            VALUES ('maulik', 'maulik@vehiclesampark.com', ?, 'Maulik Dawda', 'VSPK2FASECRET123', 0)
+        ");
+        $seedMaulik->execute([$maulikPassHash]);
+    }
+
     // Seed Default Batch if missing
     $chkBatch = $pdo->query("SELECT id FROM batches LIMIT 1")->fetch();
     $batchId = $chkBatch ? $chkBatch['id'] : 1;
