@@ -26,17 +26,17 @@ class AdminModel {
     }
 
     public function updatePassword($id, $newHashedPassword) {
-        $stmt = $this->pdo->prepare("UPDATE admins SET password = ? WHERE id = ?");
+        $stmt = $this->pdo->prepare("UPDATE admins SET password_hash = ? WHERE id = ?");
         return $stmt->execute([$newHashedPassword, $id]);
     }
 
     public function setResetToken($email, $token, $expiresAt) {
-        $stmt = $this->pdo->prepare("UPDATE admins SET reset_token = ?, reset_expires_at = ? WHERE email = ?");
+        $stmt = $this->pdo->prepare("UPDATE admins SET reset_token = ?, reset_token_expires = ? WHERE email = ?");
         return $stmt->execute([$token, $expiresAt, $email]);
     }
 
     public function getByResetToken($token) {
-        $stmt = $this->pdo->prepare("SELECT * FROM admins WHERE reset_token = ? AND reset_expires_at > CURRENT_TIMESTAMP");
+        $stmt = $this->pdo->prepare("SELECT * FROM admins WHERE reset_token = ? AND reset_token_expires > CURRENT_TIMESTAMP");
         $stmt->execute([$token]);
         return $stmt->fetch();
     }

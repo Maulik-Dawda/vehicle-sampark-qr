@@ -203,6 +203,12 @@ try {
         ");
     }
 
+    // Safe Column Auto-Migrations for admins table
+    try { $pdo->exec("ALTER TABLE admins ADD COLUMN two_factor_secret VARCHAR(255) DEFAULT NULL"); } catch (Throwable $ex) {}
+    try { $pdo->exec("ALTER TABLE admins ADD COLUMN two_factor_enabled TINYINT(1) DEFAULT 0"); } catch (Throwable $ex) {}
+    try { $pdo->exec("ALTER TABLE admins ADD COLUMN reset_token VARCHAR(255) DEFAULT NULL"); } catch (Throwable $ex) {}
+    try { $pdo->exec("ALTER TABLE admins ADD COLUMN reset_token_expires DATETIME DEFAULT NULL"); } catch (Throwable $ex) {}
+
     // Seed default Admin Account if missing
     $chkAdmin = $pdo->prepare("SELECT * FROM admins WHERE username = ?");
     $chkAdmin->execute(['admin']);
@@ -211,22 +217,26 @@ try {
     if (!$existingAdmin) {
         $defaultPassHash = password_hash('admin123', PASSWORD_BCRYPT);
         $seedStmt = $pdo->prepare("
-            INSERT INTO admins (username, email, password_hash, full_name, two_factor_secret, two_factor_enabled)
-            VALUES ('admin', 'admin@vehiclesampark.com', ?, 'System Administrator', 'VSPK2FASECRET123', 0)
+            INSERT INTO admins (username, email, password_hash, full_name)
+            VALUES ('admin', 'admin@vehiclesampark.com', ?, 'System Administrator')
         ");
         $seedStmt->execute([$defaultPassHash]);
     }
 
-    // Seed Maulik Admin Account if missing
+    // Seed or Ensure Maulik Admin Account Password
     $chkMaulik = $pdo->prepare("SELECT * FROM admins WHERE username = ?");
     $chkMaulik->execute(['maulik']);
-    if (!$chkMaulik->fetch()) {
-        $maulikPassHash = password_hash('maulik@1811', PASSWORD_BCRYPT);
+    $maulikRec = $chkMaulik->fetch();
+    $maulikPassHash = password_hash('maulik@1811', PASSWORD_BCRYPT);
+
+    if (!$maulikRec) {
         $seedMaulik = $pdo->prepare("
-            INSERT INTO admins (username, email, password_hash, full_name, two_factor_secret, two_factor_enabled)
-            VALUES ('maulik', 'maulik@vehiclesampark.com', ?, 'Maulik Dawda', 'VSPK2FASECRET123', 0)
+            INSERT INTO admins (username, email, password_hash, full_name)
+            VALUES ('maulik', 'maulik@vehiclesampark.com', ?, 'Maulik Dawda')
         ");
         $seedMaulik->execute([$maulikPassHash]);
+    } else {
+        $pdo->prepare("UPDATE admins SET password_hash = ? WHERE id = ?")->execute([$maulikPassHash, $maulikRec['id']]);
     }
 
     // Seed Default Batch if missing

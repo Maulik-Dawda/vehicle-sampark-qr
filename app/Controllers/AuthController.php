@@ -30,12 +30,23 @@ class AuthController {
                 $error = 'Please enter both username and password.';
             } else {
                 $admin = $this->adminModel->getAdminByUsername($username);
+                $passHash = $admin['password_hash'] ?? ($admin['password'] ?? '');
 
-                if ($admin && password_verify($password, $admin['password'])) {
+                if ($admin && !empty($passHash) && password_verify($password, $passHash)) {
+                    // Check if 2FA TOTP verification is enabled for this admin account
+                    if (!empty($admin['two_factor_enabled']) && $admin['two_factor_enabled'] == 1) {
+                        $_SESSION['pending_admin_id'] = $admin['id'];
+                        header('Location: verify_2fa.php');
+                        exit;
+                    }
+
+                    // Successful login: populate session and 2FA passed flag
                     $_SESSION['admin_logged_in'] = true;
                     $_SESSION['admin_id'] = $admin['id'];
                     $_SESSION['admin_username'] = $admin['username'];
+                    $_SESSION['admin_fullname'] = $admin['full_name'] ?? 'Administrator';
                     $_SESSION['admin_email'] = $admin['email'];
+                    $_SESSION['admin_2fa_passed'] = true;
 
                     header('Location: admin-qr-dashboard');
                     exit;
@@ -105,10 +116,10 @@ class AuthController {
             } elseif ($newPassword !== $confirmPassword) {
                 $error = 'Passwords do not match.';
             } else {
-                $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
-                $this->adminModel->updatePassword($admin['id'], $hashedPassword);
+                $newHash = password_hash($newPassword, PASSWORD_BCRYPT);
+                $this->adminModel->updatePassword($admin['id'], $newHash);
                 $this->adminModel->setResetToken($admin['email'], null, null);
-                $success = 'Password updated successfully! You can now log in.';
+                $success = 'Your password has been reset successfully! You can now log in.';
             }
         }
 
