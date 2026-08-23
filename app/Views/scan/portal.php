@@ -115,7 +115,10 @@ html, body {
         </div>
 
     <?php elseif ($qrData['status'] === 'submitted'): ?>
-        <!-- SUBMITTED PUBLIC CONTACT VIEW (WHATSAPP vs EMERGENCY CALL) -->
+        <?php 
+        $ownerMobile = !empty($ownerDetails['clean_owner_mobile']) ? $ownerDetails['clean_owner_mobile'] : (!empty($ownerDetails['mobile_number']) ? $ownerDetails['mobile_number'] : '9723914037');
+        ?>
+        <!-- SUBMITTED PUBLIC CONTACT VIEW (SIM CARD DIRECT DIAL & WHATSAPP) -->
         <div class="content-card" style="padding: 1.75rem 1.25rem; text-align: center; border-color: #cbd5e1;">
             <div style="margin-bottom: 0.85rem;">
                 <span class="badge badge-submitted" style="font-size: 0.82rem; padding: 0.35rem 0.85rem;">
@@ -140,54 +143,38 @@ html, body {
                 <?php endif; ?>
             </div>
             
-            <?php if ($callStatus === 'initiated'): ?>
-                <!-- CALL INITIATED CONFIRMATION & DIRECT CELLULAR DIAL -->
-                <div style="background: #ecfdf5; border: 2px solid #a7f3d0; padding: 1.5rem 1.25rem; border-radius: 16px; margin-bottom: 1.5rem; text-align: left;">
-                    <div style="font-weight: 800; color: #065f46; font-size: 1.15rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem;">
-                        <i class="fa-solid fa-circle-check" style="color: #10b981; font-size: 1.4rem;"></i> Calling Owner's Mobile Phone!
-                    </div>
-                    <p style="font-size: 0.88rem; color: #047857; margin-bottom: 1rem; line-height: 1.5;">
-                        Your call request is initiated. Tap below to ring the owner's mobile phone handset immediately via our hotline.
-                    </p>
+            <!-- DIRECT SIM CARD CALL & MESSAGE OPTIONS FOR PUBLIC SCANNERS -->
+            <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 1.25rem; border-radius: 16px; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;">
+                
+                <!-- OPTION 1: DIRECT SIM CARD EMERGENCY PHONE CALL (RINGS OWNER MOBILE SIM CARD) -->
+                <a href="tel:<?= htmlspecialchars($ownerMobile) ?>" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem 1rem; font-size: 1.1rem; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; text-decoration: none; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
+                    <i class="fa-solid fa-phone-volume" style="font-size: 1.3rem;"></i> 📞 Call Owner SIM Card Directly
+                </a>
 
-                    <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1rem;">
-                        <a href="tel:7971123254" class="btn btn-primary" style="font-size: 1.05rem; font-weight: 800; background: linear-gradient(135deg, #10b981, #059669); text-decoration: none; justify-content: center; padding: 1.1rem; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);">
-                            <i class="fa-solid fa-phone-volume"></i> 📞 Ring Owner Mobile (7971123254)
-                        </a>
-                        <a href="scan.php?code=<?= urlencode($codeNumber) ?>" class="btn btn-outline" style="font-size: 0.88rem; font-weight: 700; color: #047857; border-color: #a7f3d0; text-decoration: none; justify-content: center;">
-                            <i class="fa-solid fa-rotate-left"></i> Back to Options
-                        </a>
-                    </div>
-                </div>
-            <?php else: ?>
-                <!-- 3 CALL & MESSAGE OPTIONS FOR PUBLIC SCANNERS -->
-                <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 1.25rem; border-radius: 16px; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;">
-                    
-                    <!-- OPTION 1: WHATSAPP MESSAGE BUTTON -->
-                    <a href="scan.php?code=<?= urlencode($codeNumber) ?>&view=whatsapp_options" class="btn" style="width: 100%; padding: 1.15rem 1rem; font-size: 1.1rem; background: #25d366; color: #ffffff; border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; text-decoration: none; box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);">
-                        <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem;"></i> 💬 WhatsApp Message (8 Safety Alerts)
-                    </a>
+                <!-- OPTION 2: WHATSAPP MESSAGE BUTTON -->
+                <a href="scan.php?code=<?= urlencode($codeNumber) ?>&view=whatsapp_options" class="btn" style="width: 100%; padding: 1.15rem 1rem; font-size: 1.1rem; background: #25d366; color: #ffffff; border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; text-decoration: none; box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem;"></i> 💬 WhatsApp Message (8 Safety Alerts)
+                </a>
 
-                    <!-- OPTION 2: DIRECT CELLULAR EMERGENCY CALL TO OWNER PHONE HANDSET -->
-                    <a href="tel:7971123254" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem 1rem; font-size: 1.1rem; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; text-decoration: none; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
-                        <i class="fa-solid fa-phone-volume" style="font-size: 1.3rem;"></i> 📞 Call Owner Mobile (Rings Phone Handset)
-                    </a>
+                <!-- OPTION 3: MASKED IVR HOTLINE RELAY CALL -->
+                <a href="tel:7971123254" class="btn" style="width: 100%; padding: 0.95rem; font-size: 0.98rem; background: #0284c7; color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; text-decoration: none; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);">
+                    <i class="fa-solid fa-square-phone" style="font-size: 1.1rem;"></i> ☎️ Masked IVR Hotline Call (7971123254)
+                </a>
 
-                    <!-- OPTION 3: WEBRTC BROWSER VOICE CALL OPTION -->
-                    <button type="button" onclick="initiateWebRtcVoiceCall('<?= htmlspecialchars($codeNumber) ?>')" class="btn" style="width: 100%; padding: 0.95rem; font-size: 0.98rem; background: #334155; color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; border: none; cursor: pointer;">
-                        <i class="fa-solid fa-signal" style="font-size: 1.1rem;"></i> 💻 WebRTC Web Voice Call (Browser Mode)
-                    </button>
+                <!-- OPTION 4: WEBRTC BROWSER VOICE CALL OPTION -->
+                <button type="button" onclick="initiateWebRtcVoiceCall('<?= htmlspecialchars($codeNumber) ?>')" class="btn" style="width: 100%; padding: 0.95rem; font-size: 0.98rem; background: #334155; color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; border: none; cursor: pointer;">
+                    <i class="fa-solid fa-signal" style="font-size: 1.1rem;"></i> 💻 WebRTC Web Voice Call (Browser Mode)
+                </button>
 
-                    <!-- OPTION 4: NEAREST SERVICE CENTER & GARAGE BUTTON -->
-                    <a href="scan.php?code=<?= urlencode($codeNumber) ?>&view=garages" class="btn" style="width: 100%; padding: 0.95rem; font-size: 0.98rem; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; text-decoration: none; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);">
-                        <i class="fa-solid fa-wrench" style="font-size: 1.1rem;"></i> 🛠️ Nearest Service Center & Garage
-                    </a>
-                </div>
-            <?php endif; ?>
+                <!-- OPTION 5: NEAREST SERVICE CENTER & GARAGE BUTTON -->
+                <a href="scan.php?code=<?= urlencode($codeNumber) ?>&view=garages" class="btn" style="width: 100%; padding: 0.95rem; font-size: 0.98rem; background: linear-gradient(135deg, #0d9488, #0f766e); color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; text-decoration: none; box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);">
+                    <i class="fa-solid fa-wrench" style="font-size: 1.1rem;"></i> 🛠️ Nearest Service Center & Garage
+                </a>
+            </div>
 
             <div style="background: #ecfdf5; padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid #a7f3d0; text-align: center;">
                 <p style="font-size: 0.82rem; color: #047857; margin: 0; line-height: 1.45; font-weight: 600;">
-                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> <strong>100% Privacy Protection Active:</strong> Mobile numbers are kept secure and masked during calls (<strong>7971123254</strong>).
+                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> <strong>Vehicle Sampark Contact Gateway Active:</strong> Connect directly via SIM Card Call or WhatsApp for instant vehicle safety alerts.
                 </p>
             </div>
         </div>
