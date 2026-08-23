@@ -27,7 +27,8 @@
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="toast-container"></div>
 
-    <!-- App JavaScript with Cache Buster -->
+    <!-- App & WebRTC Voice Calling JavaScript with Cache Buster -->
     <script src="assets/js/app.js?v=<?= time() ?>"></script>
+    <script src="assets/js/webrtc_call.js?v=<?= time() ?>"></script>
 </body>
 </html>

@@ -168,12 +168,10 @@ html, body {
                         <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem;"></i> 💬 WhatsApp Message (8 Safety Alerts)
                     </a>
 
-                    <!-- OPTION 2: EMERGENCY CALL BUTTON -->
-                    <form action="scan.php?code=<?= urlencode($codeNumber) ?>" method="POST" style="margin: 0;">
-                        <button type="submit" name="action_call_owner" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem 1rem; font-size: 1.1rem; background: linear-gradient(135deg, #10b981, #059669); border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
-                            <i class="fa-solid fa-phone-volume" style="font-size: 1.3rem;"></i> 📞 Emergency Call (Inbound IVR Hotline)
-                        </button>
-                    </form>
+                    <!-- OPTION 2: EMERGENCY CALL BUTTON WITH INTEGRATED WEBRTC VOICE CALL -->
+                    <button type="button" onclick="initiateWebRtcVoiceCall('<?= htmlspecialchars($codeNumber) ?>')" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem 1rem; font-size: 1.1rem; background: linear-gradient(135deg, #10b981, #059669); border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
+                        <i class="fa-solid fa-phone-volume" style="font-size: 1.3rem;"></i> 📞 Emergency Call Owner (WebRTC Live Voice)
+                    </button>
 
                     <!-- DIRECT DIAL IVR SECONDARY LINK -->
                     <div style="text-align: center; margin-top: 0.2rem;">

@@ -1,0 +1,194 @@
+/* assets/css/webrtc.css - WebRTC Live Audio Call UI Styling */
+
+.webrtc-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    box-sizing: border-box;
+    animation: fadeIn 0.3s ease;
+}
+
+.webrtc-modal-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 28px;
+    width: 100%;
+    max-width: 420px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+.webrtc-header {
+    margin-bottom: 1.5rem;
+}
+
+.webrtc-live-badge {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.webrtc-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0.6rem 0 0.2rem 0;
+}
+
+.webrtc-subtitle {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.webrtc-avatar-wrapper {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 1.5rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.webrtc-avatar-icon {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #ffffff;
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+    z-index: 2;
+}
+
+.webrtc-pulse-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(16, 185, 129, 0.4);
+    animation: pulseRing 2s infinite ease-out;
+}
+
+.webrtc-pulse-ring.ring-1 {
+    width: 100%;
+    height: 100%;
+    animation-delay: 0s;
+}
+
+.webrtc-pulse-ring.ring-2 {
+    width: 120%;
+    height: 120%;
+    animation-delay: 0.5s;
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+.webrtc-timer {
+    font-family: monospace;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #38bdf8;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.webrtc-wave-canvas {
+    width: 260px;
+    height: 40px;
+    margin: 0 auto 1.5rem auto;
+    display: block;
+}
+
+.webrtc-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.webrtc-btn {
+    border: none;
+    border-radius: 18px;
+    padding: 0.85rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+    text-decoration: none;
+    color: #ffffff;
+    min-width: 80px;
+}
+
+.webrtc-btn:active {
+    transform: scale(0.95);
+}
+
+.webrtc-btn i {
+    font-size: 1.4rem;
+}
+
+.webrtc-btn.btn-mute {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+.webrtc-btn.btn-mute.muted {
+    background: #e11d48;
+    color: #ffffff;
+}
+
+.webrtc-btn.btn-end {
+    background: #dc2626;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+}
+
+.webrtc-btn.btn-ivr {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.webrtc-footer-note {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 0.5rem;
+}
