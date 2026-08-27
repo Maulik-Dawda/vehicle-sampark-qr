@@ -118,7 +118,7 @@ html, body {
         <?php 
         $ownerMobile = !empty($ownerDetails['clean_owner_mobile']) ? $ownerDetails['clean_owner_mobile'] : (!empty($ownerDetails['mobile_number']) ? $ownerDetails['mobile_number'] : '9723914037');
         ?>
-        <!-- SUBMITTED PUBLIC CONTACT VIEW (SIM CARD DIRECT DIAL & WHATSAPP) -->
+        <!-- SUBMITTED PUBLIC CONTACT VIEW (LODGESTORY MASKED DIAL-IN & WHATSAPP) -->
         <div class="content-card" style="padding: 1.75rem 1.25rem; text-align: center; border-color: #cbd5e1;">
             <div style="margin-bottom: 0.85rem;">
                 <span class="badge badge-submitted" style="font-size: 0.82rem; padding: 0.35rem 0.85rem;">
@@ -143,38 +143,65 @@ html, body {
                 <?php endif; ?>
             </div>
             
-            <!-- DIRECT SIM CARD CALL & MESSAGE OPTIONS FOR PUBLIC SCANNERS -->
-            <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 1.25rem; border-radius: 16px; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;">
-                
-                <!-- OPTION 1: DIRECT SIM CARD EMERGENCY PHONE CALL (RINGS OWNER MOBILE SIM CARD) -->
-                <a href="tel:<?= htmlspecialchars($ownerMobile) ?>" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem 1rem; font-size: 1.1rem; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; text-decoration: none; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
-                    <i class="fa-solid fa-phone-volume" style="font-size: 1.3rem;"></i> 📞 Call Owner SIM Card Directly
-                </a>
+            <!-- LODGESTORY MASKED DIAL-IN CALL CARD -->
+            <div id="lodgestoryCallCard" style="background: #ffffff; border: 2px solid #10b981; padding: 1.25rem; border-radius: 16px; margin-bottom: 1.25rem; text-align: left; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15);">
+                <div style="font-size: 0.95rem; font-weight: 800; color: #047857; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fa-solid fa-phone-volume" style="color: #10b981; font-size: 1.2rem;"></i> Lodgestory Masked Direct Dial-In Call
+                </div>
+                <p style="font-size: 0.84rem; color: #475569; margin-bottom: 1rem; line-height: 1.45;">
+                    Enter your phone number below. We will match your call (ANI) and bridge you directly to the vehicle owner via assigned DID <strong style="color: #0284c7;">+919217339856</strong> with 100% caller privacy!
+                </p>
 
+                <div class="form-group" style="margin-bottom: 0.85rem;">
+                    <label style="font-size: 0.85rem; font-weight: 700; color: #334155; display: block; margin-bottom: 0.35rem;">Your Mobile Phone Number</label>
+                    <input type="tel" id="callerPhoneNumber" class="form-control" placeholder="e.g. 9876543210" value="9876543210" style="font-size: 1.05rem; font-weight: 700; border: 2px solid #cbd5e1; border-radius: 12px; padding: 0.75rem;">
+                </div>
+
+                <button type="button" id="triggerLodgestoryCallBtn" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.1rem; font-size: 1.08rem; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
+                    <i class="fa-solid fa-phone-flip"></i> 📞 Call Owner (+919217339856)
+                </button>
+
+                <!-- RESULT INSTRUCTION CONTAINER -->
+                <div id="lodgestoryInstructionBox" style="display: none; margin-top: 1rem; background: #ecfdf5; border: 2px solid #a7f3d0; padding: 1rem; border-radius: 14px; text-align: center;">
+                    <div style="font-size: 0.95rem; font-weight: 800; color: #065f46; margin-bottom: 0.4rem;">
+                        <i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Number Masked & Ready to Bridge!
+                    </div>
+                    <p id="lodgestoryInstructionText" style="font-size: 0.9rem; font-weight: 700; color: #0369a1; margin-bottom: 0.85rem; line-height: 1.4;">
+                        Now call +919217339856 from the number you entered.
+                    </p>
+                    <a id="lodgestoryTelLink" href="tel:+919217339856" class="btn" style="width: 100%; padding: 0.95rem; font-size: 1.05rem; background: #0284c7; color: #ffffff; font-weight: 800; border-radius: 12px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.3);">
+                        <i class="fa-solid fa-square-phone"></i> 📲 Tap to Dial +919217339856 Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- OTHER CONTACT OPTIONS -->
+            <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 1.1rem; border-radius: 16px; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;">
+                
                 <!-- OPTION 2: WHATSAPP MESSAGE BUTTON -->
-                <a href="scan.php?code=<?= urlencode($codeNumber) ?>&view=whatsapp_options" class="btn" style="width: 100%; padding: 1.15rem 1rem; font-size: 1.1rem; background: #25d366; color: #ffffff; border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; text-decoration: none; box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);">
+                <a href="scan.php?code=<?= urlencode($codeNumber) ?>&view=whatsapp_options" class="btn" style="width: 100%; padding: 1.1rem 1rem; font-size: 1.05rem; background: #25d366; color: #ffffff; border-radius: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; text-decoration: none; box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);">
                     <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem;"></i> 💬 WhatsApp Message (8 Safety Alerts)
                 </a>
 
-                <!-- OPTION 3: MASKED IVR HOTLINE RELAY CALL -->
-                <a href="tel:7971123254" class="btn" style="width: 100%; padding: 0.95rem; font-size: 0.98rem; background: #0284c7; color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; text-decoration: none; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);">
-                    <i class="fa-solid fa-square-phone" style="font-size: 1.1rem;"></i> ☎️ Masked IVR Hotline Call (7971123254)
+                <!-- OPTION 3: DIRECT SIM CARD EMERGENCY CALL -->
+                <a href="tel:<?= htmlspecialchars($ownerMobile) ?>" class="btn" style="width: 100%; padding: 0.9rem; font-size: 0.95rem; background: #334155; color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; text-decoration: none;">
+                    <i class="fa-solid fa-mobile-retro" style="font-size: 1.1rem;"></i> 📱 Direct SIM Card Call (<?= htmlspecialchars($ownerMobile) ?>)
                 </a>
 
                 <!-- OPTION 4: WEBRTC BROWSER VOICE CALL OPTION -->
-                <button type="button" onclick="initiateWebRtcVoiceCall('<?= htmlspecialchars($codeNumber) ?>')" class="btn" style="width: 100%; padding: 0.95rem; font-size: 0.98rem; background: #334155; color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; border: none; cursor: pointer;">
+                <button type="button" onclick="initiateWebRtcVoiceCall('<?= htmlspecialchars($codeNumber) ?>')" class="btn" style="width: 100%; padding: 0.9rem; font-size: 0.95rem; background: #475569; color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; border: none; cursor: pointer;">
                     <i class="fa-solid fa-signal" style="font-size: 1.1rem;"></i> 💻 WebRTC Web Voice Call (Browser Mode)
                 </button>
 
                 <!-- OPTION 5: NEAREST SERVICE CENTER & GARAGE BUTTON -->
-                <a href="scan.php?code=<?= urlencode($codeNumber) ?>&view=garages" class="btn" style="width: 100%; padding: 0.95rem; font-size: 0.98rem; background: linear-gradient(135deg, #0d9488, #0f766e); color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; text-decoration: none; box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);">
+                <a href="scan.php?code=<?= urlencode($codeNumber) ?>&view=garages" class="btn" style="width: 100%; padding: 0.9rem; font-size: 0.95rem; background: linear-gradient(135deg, #0d9488, #0f766e); color: #ffffff; border-radius: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.55rem; text-decoration: none; box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);">
                     <i class="fa-solid fa-wrench" style="font-size: 1.1rem;"></i> 🛠️ Nearest Service Center & Garage
                 </a>
             </div>
 
             <div style="background: #ecfdf5; padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid #a7f3d0; text-align: center;">
                 <p style="font-size: 0.82rem; color: #047857; margin: 0; line-height: 1.45; font-weight: 600;">
-                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> <strong>Vehicle Sampark Contact Gateway Active:</strong> Connect directly via SIM Card Call or WhatsApp for instant vehicle safety alerts.
+                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> <strong>Lodgestory Masking Gateway Active:</strong> Calls via assigned DID <strong>+919217339856</strong> bridge to the vehicle owner while keeping both numbers 100% private.
                 </p>
             </div>
         </div>
@@ -242,15 +269,66 @@ html, body {
 </div>
 
 <script>
-// SILKY SMOOTH ZERO-LAG NATIVE SCROLL ENGINE
+// LODGESTORY DIRECT DIAL-IN HANDLER
 document.addEventListener("DOMContentLoaded", function() {
+    const triggerBtn = document.getElementById("triggerLodgestoryCallBtn");
+    const callerInput = document.getElementById("callerPhoneNumber");
+    const instructionBox = document.getElementById("lodgestoryInstructionBox");
+    const instructionText = document.getElementById("lodgestoryInstructionText");
+    const telLink = document.getElementById("lodgestoryTelLink");
+
+    if (triggerBtn) {
+        triggerBtn.addEventListener("click", async function() {
+            const customerNum = callerInput ? callerInput.value.trim() : "";
+            if (!customerNum || customerNum.length < 10) {
+                alert("Please enter a valid 10-digit mobile phone number.");
+                return;
+            }
+
+            triggerBtn.disabled = true;
+            triggerBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Registering Number Masking...`;
+
+            try {
+                const resp = await fetch("api/lodgestory_mask.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        code: "<?= htmlspecialchars($codeNumber) ?>",
+                        customer_number: customerNum
+                    })
+                });
+
+                const data = await resp.json();
+                if (data.success || data.assigned_did) {
+                    const did = data.assigned_did || "+919217339856";
+                    const cust = data.customer_number || customerNum;
+
+                    instructionText.innerHTML = `Now call <strong style="font-size: 1.1rem; color: #0284c7;">${did}</strong> from the number you entered (${cust}).`;
+                    telLink.href = data.tel_link || `tel:${did}`;
+                    instructionBox.style.display = "block";
+                    
+                    // Auto open phone dialer on mobile browsers
+                    window.location.href = data.tel_link || `tel:${did}`;
+                } else {
+                    alert("Unable to process Lodgestory masking. Falling back to direct call.");
+                    window.location.href = "tel:+919217339856";
+                }
+            } catch (err) {
+                window.location.href = "tel:+919217339856";
+            } finally {
+                triggerBtn.disabled = false;
+                triggerBtn.innerHTML = `<i class="fa-solid fa-phone-flip"></i> 📞 Call Owner (+919217339856)`;
+            }
+        });
+    }
+
+    // SILKY SMOOTH ZERO-LAG NATIVE SCROLL ENGINE
     const formContainer = document.getElementById("publicFormContainer");
     const formGroups = document.querySelectorAll("#ownerRegisterForm .form-group");
     const inputs = document.querySelectorAll("#ownerRegisterForm input");
 
     let scrollTimer = null;
 
-    // Instantly cancel JS auto-scroll if user touches or swipes the screen
     function cancelPendingScroll() {
         if (scrollTimer) {
             clearTimeout(scrollTimer);
@@ -277,7 +355,6 @@ document.addEventListener("DOMContentLoaded", function() {
             formContainer.style.paddingBottom = "60vh";
         }
 
-        // Single smooth scroll call using native CSS scroll-margin-top (95px clearance)
         scrollTimer = setTimeout(function() {
             parentGroup.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
         }, 220);
