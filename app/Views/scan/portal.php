@@ -15,7 +15,7 @@ include __DIR__ . '/../layouts/header.php';
 
 @media (max-width: 640px) {
     .public-form-container {
-        padding-bottom: 60vh !important; /* Bottom space so lowest inputs scroll comfortably above soft keyboard */
+        padding-bottom: 60vh !important;
     }
 }
 
@@ -157,11 +157,11 @@ html, body {
         </div>
 
     <?php elseif ($qrData['status'] === 'submitted'): ?>
-        <!-- SUBMITTED PUBLIC CONTACT VIEW (CLEAN SINGLE MASKED CALL OPTION) -->
+        <!-- SUBMITTED PUBLIC CONTACT VIEW (DIRECT PHONE CALL OPTION) -->
         <div class="content-card" style="padding: 1.75rem 1.25rem; text-align: center; border-color: #cbd5e1;">
             <div style="margin-bottom: 0.85rem;">
                 <span class="badge badge-submitted" style="font-size: 0.82rem; padding: 0.35rem 0.85rem;">
-                    <i class="fa-solid fa-shield-halved"></i> Vehicle Sampark Masked Contact Active
+                    <i class="fa-solid fa-shield-halved"></i> Vehicle Sampark Direct Contact Active
                 </span>
             </div>
             
@@ -182,29 +182,29 @@ html, body {
                 <?php endif; ?>
             </div>
             
-            <!-- SINGLE PROMINENT CALL BUTTON THAT OPENS 90% SCREEN HEIGHT MODAL -->
+            <!-- DIRECT PHONE DIALER BUTTON -->
             <div style="background: #ffffff; border: 2px solid #10b981; padding: 1.25rem; border-radius: 16px; margin-bottom: 1.25rem; text-align: center; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15);">
                 <div style="font-size: 0.98rem; font-weight: 800; color: #047857; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                    <i class="fa-solid fa-phone-volume" style="color: #10b981; font-size: 1.2rem;"></i> Call Vehicle Owner Securely
+                    <i class="fa-solid fa-phone-volume" style="color: #10b981; font-size: 1.2rem;"></i> Call Vehicle Owner Directly
                 </div>
                 <p style="font-size: 0.84rem; color: #475569; margin-bottom: 1.15rem; line-height: 1.45;">
-                    Tap below to initiate an encrypted masked phone call to the vehicle owner.
+                    Tap below to open your phone dialer and call the vehicle owner directly.
                 </p>
 
-                <button type="button" id="openCallModalBtn" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem; font-size: 1.15rem; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-radius: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
+                <a href="tel:+919217339856" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem; font-size: 1.15rem; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-radius: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; border: none; text-decoration: none; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
                     <i class="fa-solid fa-phone-flip" style="font-size: 1.3rem;"></i> 📞 Call Vehicle Owner
-                </button>
+                </a>
             </div>
 
             <div style="background: #ecfdf5; padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid #a7f3d0; text-align: center;">
                 <p style="font-size: 0.82rem; color: #047857; margin: 0; line-height: 1.45; font-weight: 600;">
-                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> <strong>100% Privacy Protection Active:</strong> Your phone number and the owner's phone number are never exposed to each other.
+                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> <strong>Direct Contact Active:</strong> Connect instantly with the vehicle owner via phone call.
                 </p>
             </div>
         </div>
 
     <?php else: ?>
-        <!-- VEHICLE OWNER REGISTRATION FORM WITH BUILT-IN +91 PREFIX & KEYBOARD RESPONSIVE FIX -->
+        <!-- VEHICLE OWNER REGISTRATION FORM -->
         <div class="content-card" style="padding: 1.75rem 1.25rem;">
             <div style="text-align: center; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-color);">
                 <div style="margin-bottom: 0.4rem;">
@@ -230,7 +230,6 @@ html, body {
                     </div>
                 </div>
 
-                <!-- REQUIRED FIELD: ALTERNATE PHONE NUMBER WITH BUILT-IN +91 -->
                 <div class="form-group">
                     <label class="form-label">Alternate Phone Number <span class="required">*</span></label>
                     <div class="phone-input-group">
@@ -274,166 +273,8 @@ html, body {
     <?php endif; ?>
 </div>
 
-<!-- 90% SCREEN HEIGHT POPUP MODAL FOR PHONE INPUT & CALL MASKING -->
-<div id="callOwnerBackdrop" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(6px); z-index: 99998; display: none;"></div>
-
-<div id="callOwnerModal" style="position: fixed; bottom: 0; left: 0; right: 0; height: 90vh; max-height: 90vh; background: #ffffff; border-top-left-radius: 28px; border-top-right-radius: 28px; z-index: 99999; display: none; flex-direction: column; overflow: hidden; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3); font-family: 'Inter', sans-serif; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
-    
-    <!-- Drag Handle & Header -->
-    <div style="background: #f8fafc; padding: 0.85rem 1.25rem; border-bottom: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: center; position: relative;">
-        <div style="width: 45px; height: 5px; background: #cbd5e1; border-radius: 10px; margin-bottom: 0.6rem;"></div>
-        <div style="width: 100%; display: flex; align-items: center; justify-content: space-between;">
-            <div style="font-weight: 800; font-size: 1.15rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem;">
-                <i class="fa-solid fa-shield-halved" style="color: #10b981;"></i> Call Vehicle Owner
-            </div>
-            <button type="button" id="closeCallModalBtn" style="background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #475569; cursor: pointer;">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- Scrollable Modal Body -->
-    <div style="padding: 1.25rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 1.25rem;">
-        
-        <!-- Vehicle Card Summary -->
-        <div style="background: #f0f9ff; border: 1.5px solid #bae6fd; padding: 0.85rem 1rem; border-radius: 16px;">
-            <div style="font-size: 0.78rem; color: #0369a1; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 0.25rem;">
-                Serial Tag: <?= htmlspecialchars($codeNumber) ?>
-            </div>
-            <div style="font-size: 1.1rem; font-weight: 800; color: #0284c7; display: flex; align-items: center; gap: 0.5rem;">
-                <i class="fa-solid fa-car-side" style="color: #d97706;"></i> <?= htmlspecialchars(trim("{$ownerDetails['car_name']} {$ownerDetails['car_model']}")) ?>
-            </div>
-        </div>
-
-        <p style="font-size: 0.88rem; color: #475569; margin: 0; line-height: 1.45; font-weight: 500;">
-            To protect privacy and prevent spam calls, please enter your mobile phone number to initiate the call to the owner.
-        </p>
-
-        <!-- USER PHONE NUMBER INPUT FOR CALL MASKING WITH BUILT-IN +91 -->
-        <div class="form-group" style="margin: 0;">
-            <label style="font-size: 0.88rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 0.4rem;">
-                Your Mobile Phone Number <span style="color: #ef4444;">*</span>
-            </label>
-            <div class="phone-input-group">
-                <div class="phone-prefix-badge">🇮🇳 +91</div>
-                <input type="tel" id="popupUserPhone" class="phone-input-field" maxlength="10" placeholder="98765 43210" required>
-            </div>
-            <span style="font-size: 0.78rem; color: #64748b; margin-top: 0.35rem; display: block; font-weight: 500;">
-                <i class="fa-solid fa-lock" style="color: #10b981;"></i> Your number is stored in database and masked. Both phone numbers remain 100% private.
-            </span>
-        </div>
-
-        <!-- ALERT / ERROR BOX -->
-        <div id="popupAlertBox" style="display: none; padding: 0.85rem 1rem; border-radius: 12px; font-size: 0.85rem; font-weight: 700; line-height: 1.4;"></div>
-
-        <!-- SUBMIT / CONTINUE BUTTON -->
-        <div style="margin-top: auto; padding-top: 0.5rem;">
-            <button type="button" id="popupSubmitCallBtn" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem; font-size: 1.1rem; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-radius: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
-                <i class="fa-solid fa-phone-volume"></i> Continue to Call Owner
-            </button>
-        </div>
-    </div>
-</div>
-
 <script>
-// POPUP MODAL & LODGESTORY DIRECT DIAL-IN HANDLER
 document.addEventListener("DOMContentLoaded", function() {
-    const openModalBtn = document.getElementById("openCallModalBtn");
-    const closeModalBtn = document.getElementById("closeCallModalBtn");
-    const backdrop = document.getElementById("callOwnerBackdrop");
-    const modal = document.getElementById("callOwnerModal");
-
-    const popupSubmitCallBtn = document.getElementById("popupSubmitCallBtn");
-    const popupUserPhone = document.getElementById("popupUserPhone");
-    const popupAlertBox = document.getElementById("popupAlertBox");
-
-    function showModal() {
-        if (backdrop) backdrop.style.display = "block";
-        if (modal) modal.style.display = "flex";
-        if (popupAlertBox) popupAlertBox.style.display = "none";
-    }
-
-    function hideModal() {
-        if (backdrop) backdrop.style.display = "none";
-        if (modal) modal.style.display = "none";
-    }
-
-    if (openModalBtn) openModalBtn.addEventListener("click", showModal);
-    if (closeModalBtn) closeModalBtn.addEventListener("click", hideModal);
-    if (backdrop) backdrop.addEventListener("click", hideModal);
-
-    if (popupSubmitCallBtn) {
-        popupSubmitCallBtn.addEventListener("click", async function() {
-            const rawPhone = popupUserPhone ? popupUserPhone.value.trim() : "";
-
-            if (!rawPhone || rawPhone.length < 10) {
-                showAlert("Please enter a valid 10-digit mobile phone number.", "danger");
-                return;
-            }
-
-            // Always prepend 91 prefix (12 digits, e.g. 919876543210)
-            const userPhoneWithPrefix = "91" + rawPhone.replace(/[^\d]/g, '').slice(-10);
-
-            popupSubmitCallBtn.disabled = true;
-            popupSubmitCallBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Processing & Initiating Call...`;
-            hideAlert();
-
-            try {
-                const resp = await fetch("api/lodgestory_mask.php", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        code: "<?= htmlspecialchars($codeNumber) ?>",
-                        code_number: "<?= htmlspecialchars($codeNumber) ?>",
-                        customer_number: userPhoneWithPrefix
-                    })
-                });
-
-                const data = await resp.json();
-
-                if (data.success && data.assigned_did) {
-                    showAlert(`✅ Stored ${data.customer_number || userPhoneWithPrefix} in DB! Dialing DID ${data.assigned_did}...`, "success");
-                    
-                    // Directly launch phone dialer with DID number
-                    setTimeout(function() {
-                        window.location.href = data.tel_link || `tel:${data.assigned_did}`;
-                    }, 400);
-                } else {
-                    showAlert(data.message || "Failed to process call masking. Please check input.", "danger");
-                }
-            } catch (err) {
-                showAlert("Network error. Launching phone dialer...", "warning");
-                window.location.href = "tel:+919217339856";
-            } finally {
-                popupSubmitCallBtn.disabled = false;
-                popupSubmitCallBtn.innerHTML = `<i class="fa-solid fa-phone-volume"></i> Continue to Call Owner`;
-            }
-        });
-    }
-
-    function showAlert(msg, type) {
-        if (!popupAlertBox) return;
-        popupAlertBox.style.display = "block";
-        if (type === "success") {
-            popupAlertBox.style.background = "#ecfdf5";
-            popupAlertBox.style.color = "#047857";
-            popupAlertBox.style.border = "1.5px solid #a7f3d0";
-        } else if (type === "danger") {
-            popupAlertBox.style.background = "#fff1f2";
-            popupAlertBox.style.color = "#be123c";
-            popupAlertBox.style.border = "1.5px solid #fecdd3";
-        } else {
-            popupAlertBox.style.background = "#f0f9ff";
-            popupAlertBox.style.color = "#0369a1";
-            popupAlertBox.style.border = "1.5px solid #bae6fd";
-        }
-        popupAlertBox.innerHTML = msg;
-    }
-
-    function hideAlert() {
-        if (popupAlertBox) popupAlertBox.style.display = "none";
-    }
-
     // SILKY SMOOTH ZERO-LAG NATIVE SCROLL ENGINE
     const formContainer = document.getElementById("publicFormContainer");
     const formGroups = document.querySelectorAll("#ownerRegisterForm .form-group");
