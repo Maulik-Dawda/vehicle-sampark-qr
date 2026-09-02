@@ -1,6 +1,10 @@
 <?php
 // app/Views/scan/portal.php - Responsive Public Scanner Contact & Owner Registration View
 include __DIR__ . '/../layouts/header.php';
+
+// Format registered owner mobile number with +91 prefix
+$ownerMobileClean = !empty($ownerDetails['clean_owner_mobile']) ? $ownerDetails['clean_owner_mobile'] : '9825514032';
+$formattedOwnerDisplay = LodgeStoryAPI::formatPhoneNumber($ownerMobileClean);
 ?>
 
 <style>
@@ -157,7 +161,7 @@ html, body {
         </div>
 
     <?php elseif ($qrData['status'] === 'submitted'): ?>
-        <!-- SUBMITTED PUBLIC CONTACT VIEW (CLEAN SINGLE MASKED CALL OPTION) -->
+        <!-- SUBMITTED PUBLIC CONTACT VIEW (SHOWS VEHICLE OWNER NUMBER & USER INPUT FORM) -->
         <div class="content-card" style="padding: 1.75rem 1.25rem; text-align: center; border-color: #cbd5e1;">
             <div style="margin-bottom: 0.85rem;">
                 <span class="badge badge-submitted" style="font-size: 0.82rem; padding: 0.35rem 0.85rem;">
@@ -171,24 +175,30 @@ html, body {
 
             <h1 style="font-size: 1.65rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.3rem;">Contact Vehicle Owner</h1>
             
-            <div style="background: #f8fafc; padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid #e2e8f0; display: inline-block; margin-bottom: 1.25rem; width: 100%;">
-                <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.2rem;">
+            <!-- VEHICLE DETAILS & DISPLAYED REGISTERED OWNER NUMBER -->
+            <div style="background: #f8fafc; padding: 0.85rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #bae6fd; display: block; margin-bottom: 1.25rem; width: 100%;">
+                <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.2rem;">
                     Serial Tag: <strong style="color: var(--primary); font-family: monospace; font-size: 0.92rem;"><?= htmlspecialchars($codeNumber) ?></strong>
                 </div>
                 <?php if (!empty($ownerDetails['car_number']) || !empty($ownerDetails['car_name'])): ?>
-                    <div style="font-size: 1.05rem; font-weight: 800; color: var(--accent-orange);">
+                    <div style="font-size: 1.05rem; font-weight: 800; color: var(--accent-orange); margin-bottom: 0.35rem;">
                         <i class="fa-solid fa-car-side"></i> <?= htmlspecialchars(trim("{$ownerDetails['car_name']} {$ownerDetails['car_model']}")) ?>
                     </div>
                 <?php endif; ?>
+
+                <!-- DISPLAY VEHICLE OWNER NUMBER CLEARLY ON PORTAL PAGE -->
+                <div style="background: #e0f2fe; border: 1px solid #7dd3fc; padding: 0.5rem 0.75rem; border-radius: 10px; font-size: 0.92rem; font-weight: 800; color: #0369a1; display: flex; align-items: center; justify-content: center; gap: 0.45rem;">
+                    <i class="fa-solid fa-user-shield" style="color: #0284c7;"></i> Owner Target Number: <span style="color: #0284c7; font-family: monospace; font-size: 1rem;"><?= htmlspecialchars($formattedOwnerDisplay) ?></span>
+                </div>
             </div>
             
-            <!-- SINGLE PROMINENT CALL BUTTON THAT OPENS 90% SCREEN HEIGHT MODAL -->
+            <!-- PROMINENT CALL BUTTON THAT OPENS 90% SCREEN HEIGHT MODAL -->
             <div style="background: #ffffff; border: 2px solid #10b981; padding: 1.25rem; border-radius: 16px; margin-bottom: 1.25rem; text-align: center; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15);">
                 <div style="font-size: 0.98rem; font-weight: 800; color: #047857; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
                     <i class="fa-solid fa-phone-volume" style="color: #10b981; font-size: 1.2rem;"></i> Call Vehicle Owner Securely
                 </div>
                 <p style="font-size: 0.84rem; color: #475569; margin-bottom: 1.15rem; line-height: 1.45;">
-                    Tap below to enter your phone number and initiate an encrypted masked call to the vehicle owner.
+                    Tap below to enter your mobile number. Both numbers will be passed together to establish the masked call bridge.
                 </p>
 
                 <button type="button" id="openCallModalBtn" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem; font-size: 1.15rem; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-radius: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
@@ -294,31 +304,34 @@ html, body {
     <!-- Scrollable Modal Body -->
     <div style="padding: 1.25rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 1.25rem;">
         
-        <!-- Vehicle Card Summary -->
+        <!-- Vehicle & Owner Summary Card -->
         <div style="background: #f0f9ff; border: 1.5px solid #bae6fd; padding: 0.85rem 1rem; border-radius: 16px;">
             <div style="font-size: 0.78rem; color: #0369a1; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 0.25rem;">
                 Serial Tag: <?= htmlspecialchars($codeNumber) ?>
             </div>
-            <div style="font-size: 1.1rem; font-weight: 800; color: #0284c7; display: flex; align-items: center; gap: 0.5rem;">
+            <div style="font-size: 1.1rem; font-weight: 800; color: #0284c7; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
                 <i class="fa-solid fa-car-side" style="color: #d97706;"></i> <?= htmlspecialchars(trim("{$ownerDetails['car_name']} {$ownerDetails['car_model']}")) ?>
+            </div>
+            <div style="font-size: 0.9rem; font-weight: 800; color: #047857; background: #ecfdf5; padding: 0.4rem 0.65rem; border-radius: 8px; border: 1px solid #a7f3d0; display: inline-block;">
+                <i class="fa-solid fa-user-check"></i> Follow-Me Owner Target: <?= htmlspecialchars($formattedOwnerDisplay) ?>
             </div>
         </div>
 
         <p style="font-size: 0.88rem; color: #475569; margin: 0; line-height: 1.45; font-weight: 500;">
-            To protect privacy and prevent spam calls, please enter your mobile phone number to initiate the call to the owner.
+            Enter your mobile phone number below. Both numbers will be submitted together to establish the masked call bridge.
         </p>
 
         <!-- USER PHONE NUMBER INPUT FOR CALL MASKING WITH BUILT-IN +91 -->
         <div class="form-group" style="margin: 0;">
             <label style="font-size: 0.88rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 0.4rem;">
-                Your Mobile Phone Number <span style="color: #ef4444;">*</span>
+                Your Mobile Phone Number (Customer Number) <span style="color: #ef4444;">*</span>
             </label>
             <div class="phone-input-group">
                 <div class="phone-prefix-badge">🇮🇳 +91</div>
                 <input type="tel" id="popupUserPhone" class="phone-input-field" maxlength="10" placeholder="98765 43210" required>
             </div>
             <span style="font-size: 0.78rem; color: #64748b; margin-top: 0.35rem; display: block; font-weight: 500;">
-                <i class="fa-solid fa-lock" style="color: #10b981;"></i> Your number is stored in database and masked. Both phone numbers remain 100% private.
+                <i class="fa-solid fa-lock" style="color: #10b981;"></i> Your number and the owner's target number (<?= htmlspecialchars($formattedOwnerDisplay) ?>) are submitted together to the LodgeStory API.
             </span>
         </div>
 
@@ -346,6 +359,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const popupUserPhone = document.getElementById("popupUserPhone");
     const popupAlertBox = document.getElementById("popupAlertBox");
 
+    const ownerFollowMeNumber = "<?= htmlspecialchars($ownerMobileClean) ?>";
+
     function showModal() {
         if (backdrop) backdrop.style.display = "block";
         if (modal) modal.style.display = "flex";
@@ -372,30 +387,33 @@ document.addEventListener("DOMContentLoaded", function() {
 
             // Always format with +91 country code (e.g. +919723914037)
             const userPhoneWithPrefix = "+91" + rawPhone.replace(/[^\d]/g, '').slice(-10);
+            const ownerPhoneWithPrefix = "+91" + ownerFollowMeNumber.replace(/[^\d]/g, '').slice(-10);
 
             popupSubmitCallBtn.disabled = true;
-            popupSubmitCallBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Registering Masked Call...`;
+            popupSubmitCallBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting Both Numbers to API...`;
             hideAlert();
 
             try {
+                // PASSING BOTH CUSTOMER_NUMBER AND FOLLOW_ME_NUMBER TOGETHER IN THE API PAYLOAD
                 const resp = await fetch("api/lodgestory_mask.php", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         code: "<?= htmlspecialchars($codeNumber) ?>",
                         code_number: "<?= htmlspecialchars($codeNumber) ?>",
-                        customer_number: userPhoneWithPrefix
+                        customer_number: userPhoneWithPrefix,
+                        follow_me_number: ownerPhoneWithPrefix
                     })
                 });
 
                 const data = await resp.json();
 
-                if (data.success && data.assigned_did) {
-                    showAlert(`Now call ${data.assigned_did} from the number you entered.`, "success");
+                if (data.status === 'success' || data.success) {
+                    showAlert(data.instruction || `Now call ${data.did_number || data.assigned_did} from the number you entered.`, "success");
                     
                     // Directly launch phone dialer with DID number
                     setTimeout(function() {
-                        window.location.href = data.tel_link || `tel:${data.assigned_did}`;
+                        window.location.href = data.tel_link || `tel:${data.did_number || data.assigned_did}`;
                     }, 400);
                 } else {
                     showAlert(data.message || "Failed to process call masking. Please check input.", "danger");

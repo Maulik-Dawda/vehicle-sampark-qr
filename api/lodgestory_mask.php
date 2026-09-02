@@ -1,5 +1,5 @@
 <?php
-// api/lodgestory_mask.php - LodgeStory Call Masking Integration Endpoint
+// api/lodgestory_mask.php - LodgeStory Call Masking Integration Endpoint (Passes Customer & Follow-Me Numbers Together)
 header('Content-Type: application/json');
 
 error_reporting(E_ALL);
@@ -24,32 +24,34 @@ try {
 
     $codeNumber = sanitize($inputData['code'] ?? ($inputData['code_number'] ?? 'QRC-853B-32D7'));
     $customerNumberRaw = trim($inputData['customer_number'] ?? ($inputData['phone'] ?? ($inputData['user_number'] ?? '')));
+    $followMeNumberRaw = trim($inputData['follow_me_number'] ?? ($inputData['owner_number'] ?? ''));
 
     if (empty($customerNumberRaw)) {
-        throw new InvalidArgumentException("Customer Phone Number is required.");
+        throw new InvalidArgumentException("User Customer Phone Number is required.");
     }
 
-    // 1. FETCH VEHICLE OWNER MOBILE NUMBER (followMeNumber) FROM DATABASE
-    $qrModel = new QRCodeModel($pdo);
-    $subModel = new SubmissionModel($pdo);
+    // 1. FETCH VEHICLE OWNER MOBILE NUMBER FROM DATABASE IF NOT PASSED IN PAYLOAD
+    if (empty($followMeNumberRaw)) {
+        $qrModel = new QRCodeModel($pdo);
+        $subModel = new SubmissionModel($pdo);
 
-    $qrRecord = $qrModel->findByCode($codeNumber);
-    $subRecord = $qrRecord ? $subModel->getByQrId($qrRecord['id']) : null;
-
-    if (!$subRecord) {
-        // Fallback default sample QR code
-        $qrRecord = $qrModel->findByCode('QRC-853B-32D7');
+        $qrRecord = $qrModel->findByCode($codeNumber);
         $subRecord = $qrRecord ? $subModel->getByQrId($qrRecord['id']) : null;
-    }
 
-    $ownerDetails = $subModel->extractOwnerDetails($subRecord['response_data'] ?? []);
-    $followMeNumberRaw = $ownerDetails['clean_owner_mobile'] ?: '9825514032';
+        if (!$subRecord) {
+            $qrRecord = $qrModel->findByCode('QRC-853B-32D7');
+            $subRecord = $qrRecord ? $subModel->getByQrId($qrRecord['id']) : null;
+        }
+
+        $ownerDetails = $subModel->extractOwnerDetails($subRecord['response_data'] ?? []);
+        $followMeNumberRaw = $ownerDetails['clean_owner_mobile'] ?: '9825514032';
+    }
 
     if (empty($followMeNumberRaw)) {
-        throw new Exception("Vehicle Owner contact number is not registered for this QR code.");
+        throw new Exception("Vehicle Owner contact number is missing.");
     }
 
-    // 2. FORMAT NUMBERS WITH E.164 (+91...) PREFIX
+    // 2. FORMAT BOTH NUMBERS WITH E.164 (+91...) PREFIX TOGETHER
     $customerNumber = LodgeStoryAPI::formatPhoneNumber($customerNumberRaw);
     $followMeNumber = LodgeStoryAPI::formatPhoneNumber($followMeNumberRaw);
 
@@ -62,7 +64,7 @@ try {
         $mapStmt->execute([$codeNumber, $customerNumber, $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1']);
     } catch (Throwable $e) {}
 
-    // 4. PERFORM LODGESTORY API CUSTOMER BULK UPSERT
+    // 4. PERFORM LODGESTORY API CUSTOMER BULK UPSERT WITH BOTH NUMBERS TOGETHER
     $config = [
         'base_url' => 'https://api.lodgestory.com',
         'api_token' => 'lodgestory_JDJiJDEwJFRZbkV6bUg5UmFyZXVGMENCVldCTnVTRzI3emZjUzcvY2VXbzVwL3diNUVCN2Z0OXV1TktD',
@@ -76,7 +78,7 @@ try {
 
     $api = new LodgeStoryAPI($config);
 
-    // Perform API customer bulk upsert
+    // Perform API customer bulk upsert passing customerNumber & followMeNumber together
     $result = $api->createCustomerMask(
         $customerNumber,
         $followMeNumber,
