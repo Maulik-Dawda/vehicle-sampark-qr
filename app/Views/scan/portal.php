@@ -29,10 +29,52 @@ include __DIR__ . '/../layouts/header.php';
     text-align: center;
 }
 
+/* BUILT-IN +91 COUNTRY CODE PHONE INPUT GROUP */
+.phone-input-group {
+    display: flex;
+    align-items: center;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    background: #f8fafc;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.phone-input-group:focus-within {
+    border-color: #0284c7 !important;
+    background: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.15) !important;
+}
+
+.phone-prefix-badge {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    padding: 0.85rem 0.85rem;
+    font-size: 1rem;
+    border-right: 1.5px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.phone-input-field {
+    flex: 1;
+    border: none !important;
+    background: transparent !important;
+    font-size: 1.05rem;
+    font-weight: 800;
+    padding: 0.85rem 0.85rem !important;
+    outline: none !important;
+    letter-spacing: 0.5px;
+    box-shadow: none !important;
+}
+
 /* NATIVE BROWSER SCROLL-MARGIN FOR 60FPS ZERO-LAG ALIGNMENT BELOW HEADER */
-.form-group, input.form-control {
+.form-group, input.form-control, .phone-input-group {
     scroll-margin-top: 95px !important;
-    padding: 0.5rem;
     border-radius: 14px;
     transition: background 0.2s ease, border-color 0.2s ease;
 }
@@ -162,7 +204,7 @@ html, body {
         </div>
 
     <?php else: ?>
-        <!-- VEHICLE OWNER REGISTRATION FORM WITH ALTERNATE PHONE & KEYBOARD RESPONSIVE FIX -->
+        <!-- VEHICLE OWNER REGISTRATION FORM WITH BUILT-IN +91 PREFIX & KEYBOARD RESPONSIVE FIX -->
         <div class="content-card" style="padding: 1.75rem 1.25rem;">
             <div style="text-align: center; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-color);">
                 <div style="margin-bottom: 0.4rem;">
@@ -182,19 +224,28 @@ html, body {
 
                 <div class="form-group">
                     <label class="form-label">Primary Mobile Number <span class="required">*</span></label>
-                    <input type="tel" name="mobile_number" class="form-control" placeholder="e.g. 98765 43210" required>
+                    <div class="phone-input-group">
+                        <div class="phone-prefix-badge">🇮🇳 +91</div>
+                        <input type="tel" name="mobile_number" class="phone-input-field" maxlength="10" placeholder="98765 43210" required>
+                    </div>
                 </div>
 
-                <!-- REQUIRED FIELD: ALTERNATE PHONE NUMBER -->
+                <!-- REQUIRED FIELD: ALTERNATE PHONE NUMBER WITH BUILT-IN +91 -->
                 <div class="form-group">
                     <label class="form-label">Alternate Phone Number <span class="required">*</span></label>
-                    <input type="tel" name="alternate_phone" class="form-control" placeholder="e.g. 98765 43211 (Alternate contact)" required>
+                    <div class="phone-input-group">
+                        <div class="phone-prefix-badge">🇮🇳 +91</div>
+                        <input type="tel" name="alternate_phone" class="phone-input-field" maxlength="10" placeholder="98765 43211" required>
+                    </div>
                     <span class="form-help">Secondary phone number to receive alerts if primary phone is unreachable.</span>
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Emergency Mobile Number <span class="required">*</span></label>
-                    <input type="tel" name="emergency_mobile_number" class="form-control" placeholder="e.g. 98765 43212 (Family/Emergency)" required>
+                    <div class="phone-input-group">
+                        <div class="phone-prefix-badge">🇮🇳 +91</div>
+                        <input type="tel" name="emergency_mobile_number" class="phone-input-field" maxlength="10" placeholder="98765 43212" required>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -269,14 +320,17 @@ html, body {
             </span>
         </div>
 
-        <!-- INPUT 2: USER PHONE NUMBER FOR CALL MASKING -->
+        <!-- INPUT 2: USER PHONE NUMBER FOR CALL MASKING WITH BUILT-IN +91 -->
         <div class="form-group" style="margin: 0;">
             <label style="font-size: 0.88rem; font-weight: 800; color: #1e293b; display: block; margin-bottom: 0.4rem;">
                 Your Mobile Phone Number <span style="color: #ef4444;">*</span>
             </label>
-            <input type="tel" id="popupUserPhone" class="form-control" maxlength="10" placeholder="Enter your 10-digit mobile number" style="font-size: 1.1rem; font-weight: 800; letter-spacing: 1px; border: 2px solid #cbd5e1; border-radius: 14px; padding: 0.85rem; background: #f8fafc;" required>
+            <div class="phone-input-group">
+                <div class="phone-prefix-badge">🇮🇳 +91</div>
+                <input type="tel" id="popupUserPhone" class="phone-input-field" maxlength="10" placeholder="98765 43210" required>
+            </div>
             <span style="font-size: 0.78rem; color: #64748b; margin-top: 0.35rem; display: block; font-weight: 500;">
-                <i class="fa-solid fa-lock" style="color: #10b981;"></i> Your number is stored in database and masked. Both phone numbers remain 100% private.
+                <i class="fa-solid fa-lock" style="color: #10b981;"></i> Your number is stored in database and masked with +91 country code. Both numbers remain 100% private.
             </span>
         </div>
 
@@ -323,17 +377,20 @@ document.addEventListener("DOMContentLoaded", function() {
     if (popupSubmitCallBtn) {
         popupSubmitCallBtn.addEventListener("click", async function() {
             const last4 = popupLast4Digits ? popupLast4Digits.value.trim() : "";
-            const userPhone = popupUserPhone ? popupUserPhone.value.trim() : "";
+            const rawPhone = popupUserPhone ? popupUserPhone.value.trim() : "";
 
             if (!last4 || last4.length < 4) {
                 showAlert("Please enter the last 4 digits of the vehicle number plate.", "danger");
                 return;
             }
 
-            if (!userPhone || userPhone.length < 10) {
+            if (!rawPhone || rawPhone.length < 10) {
                 showAlert("Please enter a valid 10-digit mobile phone number.", "danger");
                 return;
             }
+
+            // Always prepend +91 country code
+            const userPhoneWithPrefix = "+91" + rawPhone.replace(/[^\d]/g, '').slice(-10);
 
             popupSubmitCallBtn.disabled = true;
             popupSubmitCallBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Verifying & Storing Phone in DB...`;
@@ -346,14 +403,14 @@ document.addEventListener("DOMContentLoaded", function() {
                     body: JSON.stringify({
                         code: "<?= htmlspecialchars($codeNumber) ?>",
                         last_4_digits: last4,
-                        customer_number: userPhone
+                        customer_number: userPhoneWithPrefix
                     })
                 });
 
                 const data = await resp.json();
 
                 if (data.success && data.assigned_did) {
-                    showAlert(`✅ Phone stored in DB! Dialing DID ${data.assigned_did} to connect to vehicle owner...`, "success");
+                    showAlert(`✅ Stored ${data.customer_number || userPhoneWithPrefix} in DB! Dialing DID ${data.assigned_did}...`, "success");
                     
                     // Directly launch phone dialer with DID number
                     setTimeout(function() {
