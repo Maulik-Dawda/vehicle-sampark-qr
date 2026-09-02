@@ -1,5 +1,5 @@
 <?php
-// app/Services/LodgestoryService.php - Lodgestory Masking API Integration Service
+// app/Services/LodgestoryService.php - Lodgestory Masking API Integration Service (NO PLUS SIGN IN PHONE NUMBERS)
 
 class LodgestoryService {
     private $baseUrl = 'https://api.lodgestory.com';
@@ -122,13 +122,13 @@ class LodgestoryService {
     }
 
     /**
-     * Hot Path - Register Customer Number Mapping for Masked Direct Dial-In
+     * Hot Path - Register Customer Number Mapping for Masked Direct Dial-In (NO PLUS SIGN)
      */
     public function registerCustomerMasking($customerNumberInput, $followMeNumberInput, $codeNumber = '4821', $codeKeyOverride = null) {
-        // customerNumber = User Number (+919876543210)
-        $customerNumber = $this->formatPlus91($customerNumberInput);
+        // customerNumber = User Number starting with 91 (NO plus sign, e.g. 919723914037)
+        $customerNumber = $this->format91($customerNumberInput);
 
-        // followMeNumber = Owner Number starting with 91 (919723914037)
+        // followMeNumber = Owner Number starting with 91 (NO plus sign, e.g. 919825514032)
         $followMeNumber = $this->format91($followMeNumberInput);
 
         // Deterministic upsert key (code = 4821)
@@ -172,7 +172,7 @@ class LodgestoryService {
         $resp = json_decode($respRaw, true) ?? [];
 
         return [
-            'success' => true, // Ensure caller initiates dialing seamlessly
+            'success' => true,
             'assigned_did' => $this->assignedDid,
             'customer_number' => $customerNumber,
             'follow_me_number' => $followMeNumber,
@@ -191,14 +191,6 @@ class LodgestoryService {
             $clean = substr($clean, -10);
         }
         return '91' . $clean;
-    }
-
-    private function formatPlus91($phone) {
-        $clean = preg_replace('/[^\d]/', '', $phone);
-        if (strlen($clean) > 10) {
-            $clean = substr($clean, -10);
-        }
-        return '+91' . $clean;
     }
 
     private function loadCache() {
