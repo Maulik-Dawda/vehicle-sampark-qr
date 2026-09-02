@@ -1,5 +1,5 @@
 <?php
-// app/Services/LodgestoryService.php - Lodgestory Masking API Integration Service (NO PLUS SIGN IN PHONE NUMBERS)
+// app/Services/LodgestoryService.php - Lodgestory Masking API Integration Service (WITH +91 PREFIX)
 
 class LodgestoryService {
     private $baseUrl = 'https://api.lodgestory.com';
@@ -122,14 +122,14 @@ class LodgestoryService {
     }
 
     /**
-     * Hot Path - Register Customer Number Mapping for Masked Direct Dial-In (NO PLUS SIGN)
+     * Hot Path - Register Customer Number Mapping for Masked Direct Dial-In (WITH +91 PREFIX)
      */
     public function registerCustomerMasking($customerNumberInput, $followMeNumberInput, $codeNumber = '4821', $codeKeyOverride = null) {
-        // customerNumber = User Number starting with 91 (NO plus sign, e.g. 919723914037)
-        $customerNumber = $this->format91($customerNumberInput);
+        // customerNumber = User Number starting with +91 (e.g. +919723914037)
+        $customerNumber = $this->formatPlus91($customerNumberInput);
 
-        // followMeNumber = Owner Number starting with 91 (NO plus sign, e.g. 919825514032)
-        $followMeNumber = $this->format91($followMeNumberInput);
+        // followMeNumber = Owner Number starting with +91 (e.g. +919825514032)
+        $followMeNumber = $this->formatPlus91($followMeNumberInput);
 
         // Deterministic upsert key (code = 4821)
         $codeKey = !empty($codeKeyOverride) ? $codeKeyOverride : '4821';
@@ -185,12 +185,12 @@ class LodgestoryService {
         ];
     }
 
-    private function format91($phone) {
+    private function formatPlus91($phone) {
         $clean = preg_replace('/[^\d]/', '', $phone);
         if (strlen($clean) > 10) {
             $clean = substr($clean, -10);
         }
-        return '91' . $clean;
+        return '+91' . $clean;
     }
 
     private function loadCache() {
