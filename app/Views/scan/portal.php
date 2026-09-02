@@ -193,7 +193,7 @@ html, body {
 
             <h1 style="font-size: 1.65rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.3rem;">Contact Vehicle Owner</h1>
             
-            <!-- VEHICLE DETAILS & DISPLAYED REGISTERED OWNER NUMBER -->
+            <!-- VEHICLE DETAILS & PRIVACY STATUS -->
             <div style="background: #f8fafc; padding: 0.85rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #bae6fd; display: block; margin-bottom: 1.25rem; width: 100%;">
                 <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.2rem;">
                     Serial Tag: <strong style="color: var(--primary); font-family: monospace; font-size: 0.92rem;"><?= htmlspecialchars($codeNumber) ?></strong>
@@ -204,9 +204,9 @@ html, body {
                     </div>
                 <?php endif; ?>
 
-                <!-- DISPLAY VEHICLE OWNER NUMBER CLEARLY ON PORTAL PAGE -->
-                <div style="background: #e0f2fe; border: 1px solid #7dd3fc; padding: 0.5rem 0.75rem; border-radius: 10px; font-size: 0.92rem; font-weight: 800; color: #0369a1; display: flex; align-items: center; justify-content: center; gap: 0.45rem;">
-                    <i class="fa-solid fa-user-shield" style="color: #0284c7;"></i> Owner Target Number: <span style="color: #0284c7; font-family: monospace; font-size: 1rem;"><?= htmlspecialchars($formattedOwnerDisplay) ?></span>
+                <!-- PROTECTED OWNER PRIVACY BADGE -->
+                <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 0.5rem 0.75rem; border-radius: 10px; font-size: 0.88rem; font-weight: 700; color: #047857; display: flex; align-items: center; justify-content: center; gap: 0.45rem;">
+                    <i class="fa-solid fa-user-shield" style="color: #10b981;"></i> Owner Contact Status: <span style="color: #047857; font-weight: 800;">Encrypted & Protected</span>
                 </div>
             </div>
             
@@ -216,7 +216,7 @@ html, body {
                     <i class="fa-solid fa-phone-volume" style="color: #10b981; font-size: 1.2rem;"></i> Call Vehicle Owner Securely
                 </div>
                 <p style="font-size: 0.84rem; color: #475569; margin-bottom: 1.15rem; line-height: 1.45;">
-                    Tap below to enter your mobile number. Both numbers will be passed together to establish the masked call bridge.
+                    Tap below to enter your mobile number and connect with the vehicle owner without sharing personal numbers.
                 </p>
 
                 <button type="button" id="openCallModalBtn" class="btn btn-primary btn-glow" style="width: 100%; padding: 1.15rem; font-size: 1.15rem; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-radius: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 0.65rem; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);">
@@ -322,7 +322,7 @@ html, body {
     <!-- Scrollable Modal Body -->
     <div style="padding: 1.25rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 1.25rem;">
         
-        <!-- Vehicle & Owner Summary Card -->
+        <!-- Vehicle & Privacy Summary Card -->
         <div style="background: #f0f9ff; border: 1.5px solid #bae6fd; padding: 0.85rem 1rem; border-radius: 16px;">
             <div style="font-size: 0.78rem; color: #0369a1; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 0.25rem;">
                 Serial Tag: <?= htmlspecialchars($codeNumber) ?>
@@ -330,13 +330,13 @@ html, body {
             <div style="font-size: 1.1rem; font-weight: 800; color: #0284c7; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
                 <i class="fa-solid fa-car-side" style="color: #d97706;"></i> <?= htmlspecialchars(trim("{$ownerDetails['car_name']} {$ownerDetails['car_model']}")) ?>
             </div>
-            <div style="font-size: 0.9rem; font-weight: 800; color: #047857; background: #ecfdf5; padding: 0.4rem 0.65rem; border-radius: 8px; border: 1px solid #a7f3d0; display: inline-block;">
-                <i class="fa-solid fa-user-check"></i> Follow-Me Owner Target: <?= htmlspecialchars($formattedOwnerDisplay) ?>
+            <div style="font-size: 0.85rem; font-weight: 700; color: #047857; background: #ecfdf5; padding: 0.4rem 0.65rem; border-radius: 8px; border: 1px solid #a7f3d0; display: inline-block;">
+                <i class="fa-solid fa-user-shield"></i> Owner Privacy Protection: Active
             </div>
         </div>
 
         <p style="font-size: 0.88rem; color: #475569; margin: 0; line-height: 1.45; font-weight: 500;">
-            Enter your mobile phone number below. Both numbers will be submitted together to establish the masked call bridge.
+            Enter your mobile phone number below to establish a secure masked call bridge with the vehicle owner.
         </p>
 
         <!-- USER PHONE NUMBER INPUT FOR CALL MASKING WITH BUILT-IN +91 -->
@@ -349,7 +349,7 @@ html, body {
                 <input type="tel" id="popupUserPhone" class="phone-input-field" maxlength="10" placeholder="98765 43210" required>
             </div>
             <span style="font-size: 0.78rem; color: #64748b; margin-top: 0.35rem; display: block; font-weight: 500;">
-                <i class="fa-solid fa-lock" style="color: #10b981;"></i> Your number and the owner's target number (<?= htmlspecialchars($formattedOwnerDisplay) ?>) are submitted together to the LodgeStory API.
+                <i class="fa-solid fa-lock" style="color: #10b981;"></i> Your number is used only to bridge the call. The owner's personal number remains 100% private.
             </span>
         </div>
 
