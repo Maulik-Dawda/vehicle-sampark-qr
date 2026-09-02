@@ -1,10 +1,13 @@
 <?php
 // app/Views/scan/portal.php - Responsive Public Scanner Contact & Owner Registration View
+if (!class_exists('LodgeStoryAPI') && file_exists(__DIR__ . '/../../Services/LodgeStoryAPI.php')) {
+    require_once __DIR__ . '/../../Services/LodgeStoryAPI.php';
+}
 include __DIR__ . '/../layouts/header.php';
 
 // Format registered owner mobile number with +91 prefix
 $ownerMobileClean = !empty($ownerDetails['clean_owner_mobile']) ? $ownerDetails['clean_owner_mobile'] : '9825514032';
-$formattedOwnerDisplay = LodgeStoryAPI::formatPhoneNumber($ownerMobileClean);
+$formattedOwnerDisplay = class_exists('LodgeStoryAPI') ? LodgeStoryAPI::formatPhoneNumber($ownerMobileClean) : ('+91' . preg_replace('/[^\d]/', '', $ownerMobileClean));
 ?>
 
 <style>

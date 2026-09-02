@@ -5,6 +5,7 @@ require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../Models/QRCodeModel.php';
 require_once __DIR__ . '/../Models/SubmissionModel.php';
 require_once __DIR__ . '/../Models/CallLogModel.php';
+require_once __DIR__ . '/../Services/LodgeStoryAPI.php';
 
 class ScanController {
     private $pdo;
