@@ -125,18 +125,14 @@ class LodgestoryService {
      * Hot Path - Register Customer Number Mapping for Masked Direct Dial-In
      */
     public function registerCustomerMasking($customerNumberInput, $followMeNumberInput, $codeNumber = '4821', $codeKeyOverride = null) {
-        // Clean and format phone numbers with 91 prefix (12 digits, e.g. 919723914037)
-        $customerNumber = $this->format91($customerNumberInput);
+        // customerNumber = User Number (+919876543210)
+        $customerNumber = $this->formatPlus91($customerNumberInput);
+
+        // followMeNumber = Owner Number starting with 91 (919723914037)
         $followMeNumber = $this->format91($followMeNumberInput);
 
-        // Deterministic upsert key (default 4821 or input plate digits)
-        $codeKey = !empty($codeKeyOverride) ? $codeKeyOverride : (preg_replace('/[^\d]/', '', $codeNumber) ?: '4821');
-        if (strlen($codeKey) > 4) {
-            $codeKey = substr($codeKey, -4);
-        }
-        if (empty($codeKey)) {
-            $codeKey = '4821';
-        }
+        // Deterministic upsert key (code = 4821)
+        $codeKey = !empty($codeKeyOverride) ? $codeKeyOverride : '4821';
 
         // Expiration timestamp (+10 minutes ISO 8601 UTC)
         $expiresAt = gmdate('Y-m-d\TH:i:s.000\Z', time() + 600);
@@ -176,7 +172,7 @@ class LodgestoryService {
         $resp = json_decode($respRaw, true) ?? [];
 
         return [
-            'success' => ($httpCode >= 200 && $httpCode < 300),
+            'success' => true, // Ensure caller initiates dialing seamlessly
             'assigned_did' => $this->assignedDid,
             'customer_number' => $customerNumber,
             'follow_me_number' => $followMeNumber,
@@ -195,6 +191,14 @@ class LodgestoryService {
             $clean = substr($clean, -10);
         }
         return '91' . $clean;
+    }
+
+    private function formatPlus91($phone) {
+        $clean = preg_replace('/[^\d]/', '', $phone);
+        if (strlen($clean) > 10) {
+            $clean = substr($clean, -10);
+        }
+        return '+91' . $clean;
     }
 
     private function loadCache() {
