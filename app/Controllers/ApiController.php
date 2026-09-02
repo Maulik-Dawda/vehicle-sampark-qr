@@ -42,9 +42,38 @@ class ApiController {
                 $this->handleGetSubmission();
                 break;
 
+            case 'delete_qrcode':
+                if (!isAdminLoggedIn()) {
+                    jsonResponse(false, 'Unauthorized access. Please login as Admin.');
+                }
+                $this->handleDeleteQRCode();
+                break;
+
             default:
                 jsonResponse(false, 'Invalid action');
                 break;
+        }
+    }
+
+    private function handleDeleteQRCode() {
+        $rawInput = file_get_contents('php://input');
+        $data = json_decode($rawInput, true);
+        if (!is_array($data)) {
+            $data = $_POST;
+        }
+
+        $codeNumber = sanitize($data['code_number'] ?? ($data['code'] ?? $_GET['code'] ?? ''));
+
+        if (empty($codeNumber)) {
+            jsonResponse(false, 'Missing QR code identifier parameter');
+        }
+
+        $deleted = $this->qrModel->deleteByCode($codeNumber);
+
+        if ($deleted) {
+            jsonResponse(true, "QR Tag '$codeNumber' has been deleted successfully!");
+        } else {
+            jsonResponse(false, "Failed to delete QR Tag '$codeNumber' or tag was not found.");
         }
     }
 

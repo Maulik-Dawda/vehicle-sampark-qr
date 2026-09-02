@@ -193,6 +193,10 @@ include __DIR__ . '/../layouts/header.php';
                                         <a href="admin-qr-single-pdf?code=<?= urlencode($qr['code_number']) ?>" class="btn btn-secondary btn-sm">
                                             <i class="fa-solid fa-file-pdf"></i> Single PDF
                                         </a>
+
+                                        <button type="button" class="btn btn-danger btn-sm" onclick="deleteQRCode('<?= htmlspecialchars($qr['code_number']) ?>')" style="background: #ef4444; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; padding: 0.4rem 0.65rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;">
+                                            <i class="fa-solid fa-trash-can"></i> Delete
+                                        </button>
                                     </div>
                                 </td>
                             </tr>

@@ -89,4 +89,34 @@ class QRCodeModel {
         $stmt = $this->pdo->prepare("UPDATE qr_codes SET status = ?, submitted_at = CURRENT_TIMESTAMP WHERE id = ?");
         return $stmt->execute([$status, $qrId]);
     }
+
+    public function deleteByCode($codeNumber) {
+        try {
+            $qr = $this->findByCode($codeNumber);
+
+            // Clean up related call logs
+            try {
+                $stmt1 = $this->pdo->prepare("DELETE FROM call_logs WHERE code_number = ?");
+                $stmt1->execute([$codeNumber]);
+            } catch (\Throwable $ex1) {}
+
+            // Clean up related inbound mappings
+            try {
+                $stmt2 = $this->pdo->prepare("DELETE FROM inbound_call_mappings WHERE code_number = ?");
+                $stmt2->execute([$codeNumber]);
+            } catch (\Throwable $ex2) {}
+
+            // Clean up vehicle owner submission data
+            try {
+                $stmt3 = $this->pdo->prepare("DELETE FROM submissions WHERE code_number = ?" . ($qr ? " OR qr_code_id = " . (int)$qr['id'] : ""));
+                $stmt3->execute([$codeNumber]);
+            } catch (\Throwable $ex3) {}
+
+            // Delete the main QR code record
+            $stmt4 = $this->pdo->prepare("DELETE FROM qr_codes WHERE code_number = ?" . ($qr ? " OR id = " . (int)$qr['id'] : ""));
+            return $stmt4->execute([$codeNumber]);
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
 }

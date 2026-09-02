@@ -164,6 +164,35 @@ function viewQRCodeModal(codeNumber) {
 }
 
 /**
+ * Deletes a QR Code after confirmation
+ */
+function deleteQRCode(codeNumber) {
+    if (!confirm("Are you sure you want to delete QR Code '" + codeNumber + "'?\n\nThis will permanently remove the tag, vehicle registration data, and call logs.")) {
+        return;
+    }
+
+    fetch('admin-qr-api?action=delete_qrcode', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code_number: codeNumber })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            showToast(data.message || 'QR Code deleted successfully!', 'success');
+            setTimeout(() => {
+                window.location.reload();
+            }, 600);
+        } else {
+            showToast(data.message || 'Failed to delete QR Code.', 'error');
+        }
+    })
+    .catch(err => {
+        showToast('Network error while deleting QR Code.', 'error');
+    });
+}
+
+/**
  * Displays Owner Submission Details Modal
  */
 function viewSubmissionDetails(codeNumber) {
