@@ -4,7 +4,7 @@
 class LodgestoryService {
     private $baseUrl = 'https://api.lodgestory.com';
     private $apiToken = 'lodgestory_JDJiJDEwJFRZbkV6bUg5UmFyZXVGMENCVldCTnVTRzI3emZjUzcvY2VXbzVwL3diNUVCN2Z0OXV1TktD';
-    private $userId = 'ops@partner.com';
+    private $userId = 'maulikdawda1818@gmail.com';
     private $assignedDid = '+919217339856';
     private $cacheFile;
 

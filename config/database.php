@@ -242,12 +242,12 @@ try {
         $defaultPassHash = password_hash('admin123', PASSWORD_BCRYPT);
         $seedStmt = $pdo->prepare("
             INSERT INTO admins (username, email, password_hash, full_name)
-            VALUES ('admin', 'admin@vehiclesampark.com', ?, 'System Administrator')
+            VALUES ('admin', 'maulikdawda1818@gmail.com', ?, 'System Administrator')
         ");
         $seedStmt->execute([$defaultPassHash]);
     }
 
-    // Seed or Ensure Maulik Admin Account Password
+    // Seed or Ensure Maulik Admin Account Password & Email
     $chkMaulik = $pdo->prepare("SELECT * FROM admins WHERE username = ?");
     $chkMaulik->execute(['maulik']);
     $maulikRec = $chkMaulik->fetch();
@@ -256,11 +256,11 @@ try {
     if (!$maulikRec) {
         $seedMaulik = $pdo->prepare("
             INSERT INTO admins (username, email, password_hash, full_name)
-            VALUES ('maulik', 'maulik@vehiclesampark.com', ?, 'Maulik Dawda')
+            VALUES ('maulik', 'maulikdawda1818@gmail.com', ?, 'Maulik Dawda')
         ");
         $seedMaulik->execute([$maulikPassHash]);
     } else {
-        $pdo->prepare("UPDATE admins SET password_hash = ? WHERE id = ?")->execute([$maulikPassHash, $maulikRec['id']]);
+        $pdo->prepare("UPDATE admins SET email = ?, password_hash = ? WHERE id = ?")->execute(['maulikdawda1818@gmail.com', $maulikPassHash, $maulikRec['id']]);
     }
 
     // Seed Default Batch if missing
