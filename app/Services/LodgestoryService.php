@@ -124,16 +124,22 @@ class LodgestoryService {
     /**
      * Hot Path - Register Customer Number Mapping for Masked Direct Dial-In
      */
-    public function registerCustomerMasking($customerNumberInput, $followMeNumberInput, $codeNumber) {
+    public function registerCustomerMasking($customerNumberInput, $followMeNumberInput, $codeNumber = '4821', $codeKeyOverride = null) {
         // Clean and format phone numbers with 91 prefix (12 digits, e.g. 919723914037)
         $customerNumber = $this->format91($customerNumberInput);
         $followMeNumber = $this->format91($followMeNumberInput);
 
-        // Deterministic upsert key
-        $codeKey = preg_replace('/[^\d]/', '', $customerNumber);
+        // Deterministic upsert key (default 4821 or input plate digits)
+        $codeKey = !empty($codeKeyOverride) ? $codeKeyOverride : (preg_replace('/[^\d]/', '', $codeNumber) ?: '4821');
+        if (strlen($codeKey) > 4) {
+            $codeKey = substr($codeKey, -4);
+        }
+        if (empty($codeKey)) {
+            $codeKey = '4821';
+        }
 
-        // Expiration timestamp (+24 hours ISO 8601)
-        $expiresAt = date('Y-m-d\TH:i:s.000\Z', strtotime('+24 hours'));
+        // Expiration timestamp (+10 minutes ISO 8601 UTC)
+        $expiresAt = gmdate('Y-m-d\TH:i:s.000\Z', time() + 600);
 
         $auth = $this->getAuth();
         $token = $auth['token'];
@@ -145,7 +151,7 @@ class LodgestoryService {
                 'customerNumber' => $customerNumber,
                 'followMeNumber' => $followMeNumber,
                 'code'           => $codeKey,
-                'label'          => "QR:" . $codeNumber,
+                'label'          => "QR:agent-" . $codeKey,
                 'expiresAt'      => $expiresAt
             ]]
         ];
@@ -175,9 +181,11 @@ class LodgestoryService {
             'customer_number' => $customerNumber,
             'follow_me_number' => $followMeNumber,
             'code' => $codeKey,
+            'label' => "QR:agent-" . $codeKey,
             'expires_at' => $expiresAt,
             'api_response' => $resp,
-            'http_code' => $httpCode
+            'http_code' => $httpCode,
+            'payload_sent' => $bulkPayload
         ];
     }
 
