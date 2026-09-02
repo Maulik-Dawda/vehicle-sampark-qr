@@ -27,6 +27,19 @@ class ScanController {
         $error = '';
         $success = false;
 
+        $ownerDetails = [
+            'owner_name' => '',
+            'mobile_number' => '',
+            'alternate_phone' => '',
+            'emergency_mobile_number' => '',
+            'whatsapp_number' => '',
+            'clean_owner_mobile' => '9825514032',
+            'clean_alternate_phone' => '9825514032',
+            'car_name' => '',
+            'car_number' => '',
+            'car_model' => ''
+        ];
+
         if (empty($codeNumber)) {
             $error = 'No QR Code specified. Please scan a valid Vehicle Sampark QR Code.';
             include __DIR__ . '/../Views/scan/portal.php';
@@ -34,6 +47,21 @@ class ScanController {
         }
 
         $qrData = $this->qrModel->findByCode($codeNumber);
+
+        if (!$qrData) {
+            // Auto-create pending QR code in default batch so registration form opens seamlessly
+            try {
+                $chkBatch = $this->pdo->query("SELECT id FROM batches LIMIT 1")->fetch();
+                $batchId = $chkBatch ? $chkBatch['id'] : 1;
+                if (!$chkBatch) {
+                    $this->pdo->exec("INSERT INTO batches (id, batch_name, form_title, form_description, form_schema, total_qrs) VALUES (1, 'Default Batch', 'Vehicle Owner Registration', 'Register vehicle', '[]', 100)");
+                    $batchId = 1;
+                }
+                $insStmt = $this->pdo->prepare("INSERT INTO qr_codes (batch_id, code_number, status, created_at) VALUES (?, ?, 'pending', CURRENT_TIMESTAMP)");
+                $insStmt->execute([$batchId, $codeNumber]);
+                $qrData = $this->qrModel->findByCode($codeNumber);
+            } catch (Throwable $ex) {}
+        }
 
         if (!$qrData) {
             $error = "Vehicle QR Code '$codeNumber' was not found or has been removed.";

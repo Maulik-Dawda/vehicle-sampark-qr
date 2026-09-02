@@ -5,6 +5,21 @@ if (!class_exists('LodgeStoryAPI') && file_exists(__DIR__ . '/../../Services/Lod
 }
 include __DIR__ . '/../layouts/header.php';
 
+if (!isset($ownerDetails) || !is_array($ownerDetails)) {
+    $ownerDetails = [
+        'owner_name' => '',
+        'mobile_number' => '',
+        'alternate_phone' => '',
+        'emergency_mobile_number' => '',
+        'whatsapp_number' => '',
+        'clean_owner_mobile' => '9825514032',
+        'clean_alternate_phone' => '9825514032',
+        'car_name' => '',
+        'car_number' => '',
+        'car_model' => ''
+    ];
+}
+
 // Format registered owner mobile number with +91 prefix
 $ownerMobileClean = !empty($ownerDetails['clean_owner_mobile']) ? $ownerDetails['clean_owner_mobile'] : '9825514032';
 $formattedOwnerDisplay = class_exists('LodgeStoryAPI') ? LodgeStoryAPI::formatPhoneNumber($ownerMobileClean) : ('+91' . preg_replace('/[^\d]/', '', $ownerMobileClean));
