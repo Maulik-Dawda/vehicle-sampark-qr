@@ -125,9 +125,9 @@ class LodgestoryService {
      * Hot Path - Register Customer Number Mapping for Masked Direct Dial-In
      */
     public function registerCustomerMasking($customerNumberInput, $followMeNumberInput, $codeNumber) {
-        // Clean and format phone numbers in E.164 (+91...) format
-        $customerNumber = $this->formatE164($customerNumberInput);
-        $followMeNumber = $this->formatE164($followMeNumberInput);
+        // Clean and format phone numbers with 91 prefix (12 digits, e.g. 919723914037)
+        $customerNumber = $this->format91($customerNumberInput);
+        $followMeNumber = $this->format91($followMeNumberInput);
 
         // Deterministic upsert key
         $codeKey = preg_replace('/[^\d]/', '', $customerNumber);
@@ -181,15 +181,12 @@ class LodgestoryService {
         ];
     }
 
-    private function formatE164($phone) {
+    private function format91($phone) {
         $clean = preg_replace('/[^\d]/', '', $phone);
-        if (strlen($clean) === 10) {
-            return '+91' . $clean;
+        if (strlen($clean) > 10) {
+            $clean = substr($clean, -10);
         }
-        if (strlen($clean) === 12 && substr($clean, 0, 2) === '91') {
-            return '+' . $clean;
-        }
-        return '+' . $clean;
+        return '91' . $clean;
     }
 
     private function loadCache() {

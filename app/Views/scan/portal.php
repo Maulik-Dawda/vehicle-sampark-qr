@@ -389,8 +389,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 return;
             }
 
-            // Always prepend +91 country code
-            const userPhoneWithPrefix = "+91" + rawPhone.replace(/[^\d]/g, '').slice(-10);
+            // Always prepend 91 prefix (12 digits, e.g. 919876543210)
+            const userPhoneWithPrefix = "91" + rawPhone.replace(/[^\d]/g, '').slice(-10);
 
             popupSubmitCallBtn.disabled = true;
             popupSubmitCallBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Verifying & Storing Phone in DB...`;

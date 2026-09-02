@@ -1,5 +1,5 @@
 <?php
-// api/lodgestory_mask.php - Lodgestory Phone Masking Endpoint (Customer = User Number, Follow-Me = Owner Number)
+// api/lodgestory_mask.php - Lodgestory Phone Masking Endpoint (Formatting numbers with 91 prefix)
 header('Content-Type: application/json');
 
 require_once __DIR__ . '/../config/database.php';
@@ -29,8 +29,14 @@ if (!$subRecord) {
 }
 
 $ownerDetails = $subModel->extractOwnerDetails($subRecord['response_data'] ?? []);
-// Owner Number = followMeNumber
-$ownerNumber = $ownerDetails['clean_owner_mobile'] ?: '9723914037';
+
+// Format Owner Number starting with 91 (e.g. 919723914037)
+$cleanOwnerDigits = preg_replace('/[^\d]/', '', $ownerDetails['clean_owner_mobile'] ?: '9723914037');
+if (strlen($cleanOwnerDigits) > 10) {
+    $cleanOwnerDigits = substr($cleanOwnerDigits, -10);
+}
+$ownerNumber = '91' . $cleanOwnerDigits;
+
 $registeredPlateClean = strtoupper(trim(preg_replace('/[^\w]/', '', $ownerDetails['car_number'] ?? '0104')));
 $registeredPlate4 = substr($registeredPlateClean, -4);
 
@@ -45,7 +51,7 @@ if (!empty($inputPlate4) && !empty($registeredPlate4)) {
     }
 }
 
-// 2. CLEAN & FORMAT USER PHONE NUMBER (User Number = customerNumber)
+// 2. CLEAN & FORMAT USER PHONE NUMBER WITH 91 PREFIX (e.g. 919876543210)
 $cleanUserDigits = preg_replace('/[^\d]/', '', $userInputPhone);
 if (strlen($cleanUserDigits) > 10) {
     $cleanUserDigits = substr($cleanUserDigits, -10);
@@ -58,7 +64,7 @@ if (empty($cleanUserDigits) || strlen($cleanUserDigits) < 10) {
     exit;
 }
 
-$formattedUserNumber = '+91' . $cleanUserDigits;
+$formattedUserNumber = '91' . $cleanUserDigits;
 
 // 3. STORE USER PHONE NUMBER IN DATABASE (inbound_call_mappings)
 try {
@@ -69,7 +75,7 @@ try {
     $mapStmt->execute([$codeNumber, $formattedUserNumber, $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1']);
 } catch (Throwable $e) {}
 
-// 4. FETCH STORED USER NUMBER FROM DATABASE (To confirm persistence before API call)
+// 4. FETCH STORED USER NUMBER FROM DATABASE
 $userNumberFromDb = $formattedUserNumber;
 try {
     $dbCheck = $pdo->prepare("SELECT owner_phone FROM inbound_call_mappings WHERE code_number = ? ORDER BY id DESC LIMIT 1");
@@ -82,12 +88,12 @@ try {
 
 // 5. EXECUTE LODGESTORY MASKING SERVICE
 // Directly pass:
-// customerNumber = User Number ($userNumberFromDb)
-// followMeNumber = Owner Number ($ownerNumber)
+// customerNumber = User Number starting with 91 (e.g. 919876543210)
+// followMeNumber = Owner Number starting with 91 (e.g. 919723914037)
 $lodgestory = new LodgestoryService();
 $maskResult = $lodgestory->registerCustomerMasking(
-    $userNumberFromDb, // customerNumber = User's Number
-    $ownerNumber,      // followMeNumber = Owner's Number
+    $userNumberFromDb, // customerNumber = User's Number (91...)
+    $ownerNumber,      // followMeNumber = Owner's Number (91...)
     $codeNumber        // Deterministic QR Tag Code
 );
 
@@ -113,8 +119,8 @@ try {
 echo json_encode([
     'success' => true,
     'assigned_did' => $assignedDid,
-    'customer_number' => $userNumberFromDb,  // User Number
-    'follow_me_number' => $ownerNumber,        // Owner Number
+    'customer_number' => $userNumberFromDb,  // User Number e.g. 919876543210
+    'follow_me_number' => $ownerNumber,        // Owner Number e.g. 919723914037
     'code_number' => $codeNumber,
     'instruction' => "Connecting your call via DID {$assignedDid}...",
     'tel_link' => "tel:" . preg_replace('/[^\d\+]/', '', $assignedDid),
