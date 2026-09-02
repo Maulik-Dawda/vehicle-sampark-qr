@@ -70,7 +70,7 @@ try {
         'api_token' => 'lodgestory_JDJiJDEwJFRZbkV6bUg5UmFyZXVGMENCVldCTnVTRzI3emZjUzcvY2VXbzVwL3diNUVCN2Z0OXV1TktD',
         'user_id' => 'maulikdawda1818@gmail.com',
         'assigned_did' => '+919217339856',
-        'expiration_hours' => 24,
+        'expiration_minutes' => 5,
     ];
 
     $assignedDidRaw = $config['assigned_did'];

@@ -7,7 +7,7 @@ class LodgeStoryAPI
     private string $apiToken;
     private string $userId;
     private ?string $maskConfigId;
-    private int $expirationHours;
+    private int $expirationMinutes;
     private string $tokenCacheFile;
 
     public function __construct(?array $config = null)
@@ -19,7 +19,7 @@ class LodgeStoryAPI
                 'user_id' => 'maulikdawda1818@gmail.com',
                 'assigned_did' => '+919217339856',
                 'mask_config_id' => null,
-                'expiration_hours' => 24,
+                'expiration_minutes' => 5,
                 'token_cache_file' => __DIR__ . '/../../scratch/lodgestory_token_cache.json',
             ];
         }
@@ -28,7 +28,7 @@ class LodgeStoryAPI
         $this->apiToken = $config['api_token'] ?? '';
         $this->userId = $config['user_id'] ?? '';
         $this->maskConfigId = $config['mask_config_id'] ?? null;
-        $this->expirationHours = (int)($config['expiration_hours'] ?? 24);
+        $this->expirationMinutes = (int)($config['expiration_minutes'] ?? ($config['expiration_hours'] ? ($config['expiration_hours'] * 60) : 5));
         $this->tokenCacheFile = $config['token_cache_file'] ?? __DIR__ . '/../../scratch/lodgestory_token_cache.json';
     }
 
@@ -232,7 +232,7 @@ class LodgeStoryAPI
         // 4. Build Upsert Payload
         $code = self::generateDeterministicCode($customerNumber);
         $itemLabel = !empty($label) ? $label : ('QR:' . $code);
-        $expiresAt = gmdate('Y-m-d\TH:i:s.000\Z', time() + ($this->expirationHours * 3600));
+        $expiresAt = gmdate('Y-m-d\TH:i:s.000\Z', time() + ($this->expirationMinutes * 60));
 
         $payload = [
             'customers' => [
