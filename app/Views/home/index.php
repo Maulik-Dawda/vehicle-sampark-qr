@@ -35,11 +35,8 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
         }
 
         .hero-section {
-            background: radial-gradient(circle at 50% 0%, #ecfdf5 0%, #ffffff 65%, #f8fafc 100%);
-            padding: 5rem 1.5rem 4.5rem 1.5rem;
+            /* Layout handled by assets/css/style.css */
             border-bottom: 1px solid #e2e8f0;
-            position: relative;
-            overflow: hidden;
         }
 
         .hero-badge {
@@ -857,6 +854,11 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
 
     <!-- HERO SECTION -->
     <section class="hero-section">
+        <!-- Ambient glow orbs -->
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+
         <div class="hero-container">
             <div class="hero-content">
                 <!-- HERO ANIMATED BADGE -->
@@ -867,20 +869,20 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
 
                 <!-- DYNAMIC ANIMATED HEADLINE WITH CYCLING TEXT -->
                 <h1 class="hero-title">
-                    <span id="heroTitleMain">Let Anyone Reach You With</span>
-                    <span id="heroDynamicWord" class="gradient-text hero-dynamic-word">a Quick QR Scan ⚡</span>
+                    <span id="heroTitleMain">Let Anyone Reach You With</span><br>
+                    <span id="heroDynamicWord" class="gradient-text hero-dynamic-word">Zero Phone Leakage 🛡️</span>
                 </h1>
 
                 <p class="hero-subtitle">
                     A simple scan lets anyone contact you instantly. Connect via secure IVR Call Relay (7971123254) if your vehicle needs attention — without revealing your personal phone number.
                 </p>
 
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                    <a href="#contact" class="btn btn-primary btn-glow btn-hero-pulse" style="padding: 1.1rem 2rem; font-size: 1.05rem; border-radius: var(--radius-lg); font-weight: 700;">
+                <div class="hero-cta-wrap">
+                    <a href="#contact" class="btn btn-primary btn-glow btn-hero-pulse hero-cta-btn">
                         <i class="fa-solid fa-phone-volume"></i> Get Smart QR Tag Now
                     </a>
-                    <a href="tel:7971123254" class="btn btn-secondary" style="padding: 1.1rem 2rem; font-size: 1.05rem; color: #047857; border-color: #a7f3d0; border-radius: var(--radius-lg); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
-                        <i class="fa-solid fa-headset" style="font-size: 1.2rem; color: #10b981;"></i> IVR Line 7971123254
+                    <a href="tel:7971123254" class="btn btn-secondary hero-cta-btn hero-cta-ivr">
+                        <i class="fa-solid fa-headset"></i> IVR Line 7971123254
                     </a>
                 </div>
 
@@ -901,8 +903,8 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
                 </div>
             </div>
 
-            <!-- HERO PERFECTLY ALIGNED DYNAMIC SCANNER MOCKUP -->
-            <div style="text-align: center; position: relative;">
+            <!-- HERO QR SCANNER MOCKUP (right column) -->
+            <div class="hero-visual-col">
                 <div class="hero-scanner-container">
                     <!-- FLOATING BADGE 1: TOP LEFT -->
                     <div class="floating-hero-badge float-top-left">
@@ -947,8 +949,8 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </div><!-- /.hero-visual-col -->
+        </div><!-- /.hero-container -->
     </section>
 
     <!-- LIVE INFINITE SCROLLING TICKER MARQUEE -->
@@ -1007,8 +1009,8 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
                         Coordinate moving the car, wrong parking, towing, or emergency situations quickly, safely, and peacefully.
                     </p>
                 </div>
-            </div>
-        </div>
+            </div><!-- /.hero-visual-col -->
+        </div><!-- /.hero-container -->
     </section>
 
     <!-- CARTOON ANIMATED PRIVACY STORY TIMELINE -->
@@ -1082,8 +1084,8 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
                         The owner receives an IVR call alert, moves their vehicle peacefully, and both parties stay 100% private & safe!
                     </p>
                 </div>
-            </div>
-        </div>
+            </div><!-- /.hero-visual-col -->
+        </div><!-- /.hero-container -->
     </section>
 
     <!-- REAL USE CASES & HAZARDS SOLVED GRID -->
@@ -1158,8 +1160,8 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
                         Oil leaks, smoke, or a stray animal trapped under your car engine can be reported immediately by bystanders.
                     </p>
                 </div>
-            </div>
-        </div>
+            </div><!-- /.hero-visual-col -->
+        </div><!-- /.hero-container -->
     </section>
 
     <!-- WHY VEHICLE SAMPARK VS TRADITIONAL STICKERS SHOWCASE -->
@@ -1229,8 +1231,8 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
                         </li>
                     </ul>
                 </div>
-            </div>
-        </div>
+            </div><!-- /.hero-visual-col -->
+        </div><!-- /.hero-container -->
     </section>
 
     <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
@@ -1289,8 +1291,8 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
                 <div class="faq-answer">
                     When a bystander initiates a call, our BulkSMSPlans IVR gateway (7971123254) dynamically connects the caller to your registered mobile number while masking both phone numbers. Your privacy is 100% protected!
                 </div>
-            </div>
-        </div>
+            </div><!-- /.hero-visual-col -->
+        </div><!-- /.hero-container -->
     </section>
 
     <!-- DIRECT CONTACT & INQUIRY FORM SECTION -->
@@ -1481,8 +1483,8 @@ $pageTitle = 'Vehicle Sampark | Smart Vehicle QR & Emergency Safety System';
                         <i class="fa-solid fa-shield-check" style="color: #10b981;"></i> 100% Safe & Private. No spam, guaranteed.
                     </div>
                 </div>
-            </div>
-        </div>
+            </div><!-- /.hero-visual-col -->
+        </div><!-- /.hero-container -->
     </section>
 
     <!-- FOOTER -->

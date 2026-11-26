@@ -1230,12 +1230,81 @@ a:hover {
 }
 
 /* ==========================================================================
-   DYNAMIC HERO MOVING VISUALS & KEYFRAME ANIMATIONS
+   HERO SECTION — TWO-COLUMN GRID LAYOUT (TEXT LEFT / QR CARD RIGHT)
    ========================================================================== */
 .hero-section {
     position: relative;
     background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.08) 0%, rgba(249, 115, 22, 0.05) 50%, #ffffff 100%);
     overflow: hidden;
+    padding: 5rem 1.5rem 4.5rem;
+}
+
+.hero-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3.5rem;
+    padding: 0 1rem;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Tablet: single column, centered */
+@media (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+        padding: 0;
+    }
+    .hero-content {
+        align-items: center;
+        order: 1;
+    }
+    .hero-content .hero-subtitle {
+        max-width: 540px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-content > div:has(.btn) {
+        justify-content: center;
+    }
+    .hero-trust-strip {
+        justify-content: center;
+    }
+    .hero-scanner-container {
+        order: 2;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+}
+
+/* Mobile: tighten spacing */
+@media (max-width: 640px) {
+    .hero-section {
+        padding: 3rem 1rem 3rem;
+    }
+    .hero-container {
+        gap: 2rem;
+    }
+    .hero-scanner-container {
+        max-width: 100%;
+    }
+    /* Stack CTA buttons vertically on small screens */
+    .hero-content > div[style*="display: flex"] {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    .hero-content > div[style*="display: flex"] a {
+        text-align: center;
+        justify-content: center;
+    }
 }
 
 /* Ambient Moving Mesh Glow Orbs */
@@ -1781,3 +1850,175 @@ body {
 
 
 
+
+
+/* ==========================================================================
+   HERO CTA BUTTONS, VISUAL COLUMN & COMPREHENSIVE RESPONSIVE FIXES
+   ========================================================================== */
+
+/* Hero CTA button group */
+.hero-cta-wrap {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.hero-cta-btn {
+    padding: 1rem 1.85rem;
+    font-size: 1rem;
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.hero-cta-ivr {
+    color: #047857 !important;
+    border-color: #a7f3d0 !important;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Hero right visual column */
+.hero-visual-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Gradient text utility */
+.gradient-text {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ==========================================================================
+   TABLET & MOBILE RESPONSIVE — HERO COLUMN COLLAPSE
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr !important;
+        gap: 2.5rem !important;
+        text-align: center !important;
+    }
+    .hero-content {
+        align-items: center !important;
+        order: 1;
+    }
+    .hero-subtitle {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    .hero-cta-wrap {
+        justify-content: center;
+    }
+    .hero-trust-strip {
+        justify-content: center;
+    }
+    .hero-visual-col {
+        order: 2;
+    }
+    .hero-scanner-container {
+        max-width: 480px !important;
+        margin: 0 auto !important;
+    }
+    .hero-badge-animated {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .floating-hero-badge {
+        display: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-section {
+        padding: 2.5rem 0.85rem 2.5rem !important;
+    }
+    .hero-container {
+        gap: 1.75rem !important;
+    }
+    .hero-scanner-container {
+        max-width: 100% !important;
+    }
+    .hero-cta-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+    .hero-cta-btn {
+        text-align: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        padding: 0.9rem 1.25rem;
+    }
+    .hero-trust-strip {
+        gap: 1.25rem !important;
+    }
+    .trust-val {
+        font-size: 1.2rem !important;
+    }
+    .ticker-item {
+        font-size: 0.8rem !important;
+        gap: 0.5rem !important;
+    }
+    .wa-chat-bubble {
+        display: none !important;
+    }
+    .floating-wa-wrapper {
+        bottom: 16px !important;
+        right: 16px !important;
+    }
+}
+
+/* ==========================================================================
+   SECTION-LEVEL RESPONSIVE — CONTENT SECTIONS BELOW HERO
+   ========================================================================== */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.75rem !important;
+    }
+    .story-grid,
+    .hazard-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .compare-showcase-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .compare-box-item {
+        padding: 1.5rem 1.25rem !important;
+    }
+    .faq-question {
+        font-size: 0.92rem !important;
+        padding: 1rem 1.15rem !important;
+    }
+    .faq-answer {
+        padding: 0 1.15rem 1rem !important;
+        font-size: 0.88rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .scan-status-toast {
+        flex-direction: column !important;
+        gap: 0.65rem !important;
+        align-items: center !important;
+        text-align: center !important;
+        padding: 0.75rem 1rem !important;
+    }
+    .action-pills-live {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .hero-title {
+        font-size: 1.75rem !important;
+    }
+    .story-card {
+        padding: 1.75rem 1.25rem 1.25rem !important;
+    }
+}
